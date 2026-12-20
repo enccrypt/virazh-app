@@ -1,0 +1,3791 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <meta name="theme-color" content="#1d2b64">
+  <title>Вираж — управление аттракционами</title>
+  <meta name="claude:search" content="Мобильное приложение парка аттракционов «Вираж»: посетитель выбирает аттракцион и сеанс, покупает билет с QR-кодом и находит свои билеты по телефону. Оператор проходит ежедневный осмотр, проверяет билеты и сообщает о неисправностях, начальник службы эксплуатации видит сводку продаж, загрузки и журнал осмотров. Тёмно-синий интерфейс с оранжевыми акцентами в формате экрана смартфона.">
+    <link rel="icon" href="data:image/png;base64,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">
+  <style>
+/* ===== Оформление приложения «Вираж» ===== */
+:root {
+  --main: #1d2b64;        /* тёмно-синий: шапка, основные кнопки */
+  --main-dark: #131d47;
+  --accent: #ff6b35;      /* оранжевый: оплата, активные элементы */
+  --light: #e6eaf6;
+  --bg: #f4f6fb;
+  --text: #1c2233;
+  --muted: #6b7390;
+  --ok: #1f9d63;
+  --warn: #d98a0b;
+  --bad: #d9463b;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: #dfe3ef; color: var(--text);
+  font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif; font-size: 16px;
+}
+.app { max-width: 480px; min-height: 100vh; margin: 0 auto; background: var(--bg); position: relative; }
+
+/* Шапка */
+.topbar {
+  position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 10px;
+  background: var(--main); color: #fff; padding: 14px 16px;
+}
+.topbar h1 { font-size: 19px; margin: 0; flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.back { background: none; border: 0; color: #fff; font-size: 24px; cursor: pointer; padding: 0 6px 0 0; }
+.mode { font-size: 11px; padding: 3px 8px; border-radius: 10px; background: rgba(255,255,255,.18); white-space: nowrap; }
+.mode.on::before { content: "● "; color: #6ff0a8; }
+.mode.off::before { content: "● "; color: #ffc46b; }
+
+main { padding: 16px; }
+.hidden { display: none !important; }
+h2 { margin: 8px 0; font-size: 21px; }
+h3 { margin: 18px 0 8px; font-size: 16px; }
+h3 small { font-weight: 400; font-size: 13px; }
+.muted { color: var(--muted); font-size: 14px; }
+.center { text-align: center; }
+.step { color: var(--accent); font-weight: 700; margin: 0 0 12px; }
+
+.hero { text-align: center; margin: 6px 0 16px; }
+.hero-pic {
+  width: 96px; height: 96px; margin: 0 auto 8px; border-radius: 50%; background: var(--light);
+  font-size: 52px; display: flex; align-items: center; justify-content: center;
+}
+
+/* Кнопки */
+.btn {
+  display: block; width: 100%; padding: 14px; margin: 10px 0; border: 0; border-radius: 12px;
+  background: var(--main); color: #fff; font-size: 16px; font-weight: 600; cursor: pointer; font-family: inherit;
+}
+.btn:active { background: var(--main-dark); }
+.btn:disabled { background: #c3c8da; cursor: default; }
+.btn.big { padding: 18px; font-size: 17px; }
+.btn.light { background: var(--light); color: var(--main); }
+.btn.ghost { background: transparent; color: var(--main); border: 2px solid var(--light); }
+.btn.accent { background: var(--accent); }
+.btn.accent:active { background: #e5531f; }
+.btn.small { display: inline-block; width: auto; padding: 8px 14px; font-size: 14px; margin: 8px 6px 0 0; }
+.btn.small.ok { background: var(--ok); }
+.btn.small.warn { background: var(--warn); }
+.btn.small.bad { background: var(--bad); }
+.btn.inline { width: auto; margin: 0; padding: 12px 16px; }
+.link-btn { display: block; margin: 6px auto 20px; background: none; border: 0; color: var(--muted); text-decoration: underline; font-size: 13px; cursor: pointer; }
+
+/* Карточки */
+.card {
+  background: #fff; border-radius: 14px; padding: 14px; margin-bottom: 12px;
+  box-shadow: 0 2px 8px rgba(29, 43, 100, .07);
+}
+.card.small { padding: 10px 14px; font-size: 15px; background: var(--light); box-shadow: none; }
+.card.dim { opacity: .65; }
+.ride { display: flex; gap: 12px; cursor: pointer; border: 2px solid transparent; }
+.ride:hover { border-color: var(--light); }
+.ride.off { cursor: default; }
+.ride .icon { font-size: 34px; width: 48px; text-align: center; }
+.ride .info { display: flex; flex-direction: column; gap: 3px; flex: 1; }
+.meta { font-size: 14px; margin-top: 2px; }
+.limits { font-size: 13px; color: var(--muted); }
+.status-strip { font-size: 14px; line-height: 1.6; }
+
+/* Ленты выбора */
+.chips { display: flex; gap: 8px; }
+.chips.scroll { overflow-x: auto; padding-bottom: 6px; margin-bottom: 4px; }
+.chips.wrap { flex-wrap: wrap; }
+.chip {
+  border: 2px solid var(--light); background: #fff; color: var(--text); border-radius: 12px;
+  padding: 9px 12px; font-size: 15px; cursor: pointer; font-family: inherit; white-space: nowrap;
+}
+.chip small { color: var(--muted); }
+.chip.day { display: flex; flex-direction: column; align-items: center; min-width: 58px; padding: 8px; }
+.chip.day small { font-size: 12px; }
+.chip.active { background: var(--main); border-color: var(--main); color: #fff; }
+.chip.active small { color: #cfd6f3; }
+.chip:disabled { background: #eef0f5; color: #aab0c2; cursor: default; }
+.chip.today { border-color: var(--accent); }
+
+/* Количество билетов */
+.qty { display: flex; align-items: center; gap: 14px; }
+.qty b { font-size: 22px; min-width: 24px; text-align: center; }
+.qty-btn { width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--light); background: #fff; font-size: 22px; cursor: pointer; color: var(--main); }
+.qty-total { margin-left: auto; font-weight: 700; font-size: 18px; color: var(--main); }
+
+/* Формы */
+label { display: block; font-size: 14px; color: var(--muted); margin-bottom: 12px; }
+input, select, textarea {
+  display: block; width: 100%; margin-top: 5px; padding: 12px; font-size: 16px; font-family: inherit;
+  border: 2px solid var(--light); border-radius: 10px; background: #fff; color: var(--text);
+}
+input:focus, select:focus, textarea:focus { outline: none; border-color: var(--main); }
+label.check { display: flex; gap: 10px; align-items: flex-start; color: var(--text); }
+label.check input { width: 22px; height: 22px; margin: 0; flex: none; accent-color: var(--main); }
+.error { color: var(--bad); font-size: 14px; min-height: 1em; margin: 4px 0; }
+.row-input { display: flex; gap: 8px; align-items: stretch; }
+.row-input input { margin: 0; text-transform: uppercase; letter-spacing: 2px; }
+.row-input input::placeholder { text-transform: none; letter-spacing: 0; }
+.nowrap { white-space: nowrap; }
+
+/* Строки и отметки статуса */
+.row { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 4px; }
+.badge { font-size: 12px; padding: 3px 8px; border-radius: 8px; white-space: nowrap; font-weight: 600; }
+.st-open, .st-active, .st-okk { background: #dcf4e8; color: var(--ok); }
+.st-wait, .st-pause { background: #fff0d6; color: var(--warn); }
+.st-broken, .st-cancelled, .st-fail { background: #fde2df; color: var(--bad); }
+.st-used, .st-resolved { background: var(--light); color: var(--main); }
+
+/* Билет */
+.ticket {
+  background: #fff; border-radius: 18px; padding: 18px; text-align: center; margin-bottom: 12px;
+  box-shadow: 0 4px 16px rgba(29, 43, 100, .12); border-top: 8px solid var(--accent);
+}
+.ticket h2 { font-size: 19px; }
+.ticket .qr svg { width: 200px; height: 200px; }
+.ticket .code { font-family: "SF Mono", Consolas, monospace; font-size: 26px; letter-spacing: 4px; font-weight: 700; color: var(--main); }
+.ticket .lines { text-align: left; font-size: 15px; line-height: 1.7; border-top: 2px dashed var(--light); margin-top: 12px; padding-top: 10px; }
+
+/* Показатели */
+.stats { display: flex; gap: 8px; margin: 12px 0; }
+.stats div { flex: 1; background: #fff; border-radius: 12px; padding: 10px 6px; text-align: center; }
+.stats b { display: block; font-size: 18px; color: var(--main); }
+.stats small { color: var(--muted); font-size: 12px; }
+
+/* Таблица по аттракционам */
+.bar { height: 6px; background: var(--light); border-radius: 3px; margin-top: 6px; overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--accent); }
+
+/* Пункты осмотра */
+.check-item { display: flex; align-items: center; gap: 10px; }
+.check-item span { flex: 1; font-size: 15px; }
+.yn { display: flex; gap: 6px; }
+.yn button { border: 2px solid var(--light); background: #fff; border-radius: 10px; padding: 8px 10px; font-size: 14px; cursor: pointer; font-family: inherit; }
+.yn button.yes.active { background: var(--ok); border-color: var(--ok); color: #fff; }
+.yn button.no.active { background: var(--bad); border-color: var(--bad); color: #fff; }
+
+/* Результат проверки билета */
+.result { border-left: 6px solid var(--ok); }
+.result.bad { border-left-color: var(--bad); }
+.result.warn { border-left-color: var(--warn); }
+.result h4 { margin: 0 0 6px; font-size: 17px; }
+
+/* Всплывающее окно */
+.modal { position: fixed; inset: 0; background: rgba(15, 20, 40, .55); z-index: 20; display: flex; align-items: center; justify-content: center; padding: 16px; }
+.modal-box { background: var(--bg); border-radius: 18px; padding: 16px; width: 100%; max-width: 420px; max-height: 90vh; overflow: auto; }
+
+.toast {
+  position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 30;
+  background: var(--text); color: #fff; padding: 12px 18px; border-radius: 12px; font-size: 14px; max-width: 90%;
+}
+
+</style>
+</head>
+<body>
+<div class="app">
+
+  <header class="topbar">
+    <button id="btnBack" class="back hidden" aria-label="Назад">←</button>
+    <h1 id="title">Вираж</h1>
+    <span id="mode" class="mode"></span>
+  </header>
+
+  <main>
+    <!-- Окно 1. Главное меню -->
+    <section id="screen-home" class="screen">
+      <div class="hero">
+        <div class="hero-pic">🎡</div>
+        <h2 class="park-name"></h2>
+        <p class="muted"><span id="parkSlogan"></span><br><span id="parkAddress"></span><br><span id="parkHours"></span></p>
+      </div>
+      <div class="card status-strip" id="homeStatus"></div>
+      <button class="btn big" data-go="rides">🎟️ Аттракционы и билеты</button>
+      <button class="btn big light" data-go="my">📋 Мои билеты</button>
+      <button class="btn big ghost" data-go="login">🔑 Вход для персонала</button>
+    </section>
+
+    <!-- Окно 2. Каталог аттракционов -->
+    <section id="screen-rides" class="screen hidden">
+      <p class="step">Шаг 1 из 3. Выберите аттракцион</p>
+      <div id="groupList" class="chips scroll"></div>
+      <div id="rideList"></div>
+    </section>
+
+    <!-- Окно 3. Выбор дня, сеанса и количества билетов -->
+    <section id="screen-session" class="screen hidden">
+      <p class="step">Шаг 2 из 3. Выберите день и сеанс</p>
+      <div class="card small" id="chosenRide"></div>
+      <h3>День</h3>
+      <div id="dayList" class="chips scroll"></div>
+      <h3>Сеанс <small class="muted">(в скобках — свободные места)</small></h3>
+      <div id="sessionList" class="chips wrap"></div>
+      <h3>Количество билетов</h3>
+      <div class="qty">
+        <button id="qtyMinus" class="qty-btn" aria-label="Меньше">−</button>
+        <b id="qtyValue">1</b>
+        <button id="qtyPlus" class="qty-btn" aria-label="Больше">+</button>
+        <span class="qty-total" id="qtyTotal"></span>
+      </div>
+      <button id="btnToForm" class="btn" disabled>Далее</button>
+    </section>
+
+    <!-- Окно 4. Оформление билета -->
+    <section id="screen-form" class="screen hidden">
+      <p class="step">Шаг 3 из 3. Данные покупателя</p>
+      <div class="card small" id="summary"></div>
+      <form id="ticketForm" novalidate>
+        <label>Ваше имя*<input id="fName" maxlength="40" autocomplete="given-name"></label>
+        <label>Телефон*<input id="fPhone" type="tel" placeholder="+7 900 000-00-00" autocomplete="tel"></label>
+        <label class="check"><input type="checkbox" id="fLimits">
+          <span>Все пассажиры соответствуют ограничениям аттракциона: <b id="fLimitsText"></b></span></label>
+        <label class="check"><input type="checkbox" id="fAgree">
+          <span>Согласен на обработку персональных данных (имя и телефон нужны для поиска билета)</span></label>
+        <p id="formError" class="error"></p>
+        <button class="btn accent" type="submit" id="btnPay">Оплатить и получить билет</button>
+        <p class="muted center">Оплата в учебной версии имитируется</p>
+      </form>
+    </section>
+
+    <!-- Окно 5. Билет оформлен -->
+    <section id="screen-done" class="screen hidden">
+      <div class="ticket" id="doneTicket"></div>
+      <p class="muted center">Покажите QR-код оператору у входа на аттракцион. Билет сохранён в разделе «Мои билеты».</p>
+      <button class="btn" data-go="home">На главную</button>
+    </section>
+
+    <!-- Окно 6. Мои билеты -->
+    <section id="screen-my" class="screen hidden">
+      <label>Телефон, указанный при покупке
+        <input id="myPhone" type="tel" placeholder="+7 900 000-00-00">
+      </label>
+      <button id="btnFind" class="btn">Найти билеты</button>
+      <div id="myList"></div>
+    </section>
+
+    <!-- Окно 7. Вход для персонала -->
+    <section id="screen-login" class="screen hidden">
+      <div class="hero">
+        <div class="hero-pic">🔑</div>
+        <h2>Вход для персонала</h2>
+      </div>
+      <label>Сотрудник<select id="loginEmployee"></select></label>
+      <label>PIN-код<input id="pin" type="password" inputmode="numeric" maxlength="4"></label>
+      <p id="pinError" class="error"></p>
+      <button id="btnLogin" class="btn">Войти</button>
+    </section>
+
+    <!-- Окно 8. Пульт оператора аттракциона -->
+    <section id="screen-operator" class="screen hidden">
+      <div class="card" id="opRide"></div>
+      <div class="stats" id="opStats"></div>
+      <h3>Проверка билета</h3>
+      <div class="row-input">
+        <input id="ticketCode" maxlength="6" placeholder="Код под QR-кодом" autocapitalize="characters">
+        <button id="btnCheck" class="btn inline">Проверить</button>
+      </div>
+      <div id="checkResult"></div>
+      <h3>Билеты на сегодня</h3>
+      <div id="opTickets"></div>
+      <button class="btn ghost" data-logout>Выйти</button>
+    </section>
+
+    <!-- Окно 9. Ежедневный осмотр -->
+    <section id="screen-inspection" class="screen hidden">
+      <div class="card small" id="insRide"></div>
+      <p class="muted">Отметьте результат по каждому пункту. Аттракцион откроется только если все пункты в норме.</p>
+      <div id="insList"></div>
+      <label>Замечания<textarea id="insComment" rows="2" maxlength="200" placeholder="Если что-то не в норме — опишите"></textarea></label>
+      <p id="insError" class="error"></p>
+      <button id="btnSaveIns" class="btn">Сохранить в журнал</button>
+    </section>
+
+    <!-- Окно 10. Сводка начальника службы эксплуатации -->
+    <section id="screen-manager" class="screen hidden">
+      <h3>День</h3>
+      <div id="mgrDays" class="chips scroll"></div>
+      <div class="stats" id="mgrStats"></div>
+      <h3>Аттракционы</h3>
+      <div id="mgrRides"></div>
+      <h3>Неисправности</h3>
+      <div id="mgrIncidents"></div>
+      <h3>Журнал ежедневных осмотров</h3>
+      <div id="mgrJournal"></div>
+      <button class="btn ghost" data-logout>Выйти</button>
+      <button class="link-btn hidden" id="btnReset">Сбросить демо-данные</button>
+    </section>
+  </main>
+
+  <!-- Всплывающее окно (QR-код билета, описание неисправности) -->
+  <div id="modal" class="modal hidden">
+    <div class="modal-box">
+      <div id="modalBody"></div>
+      <button class="btn ghost" id="modalClose">Закрыть</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+</div>
+
+<!-- Код приложения -->
+<script>
+// ===== Настройки приложения «Вираж» =====
+
+// 1. Подключение к облачной базе Firebase Firestore.
+// Если apiKey пустой, приложение работает в демо-режиме:
+// все данные хранятся в памяти браузера (localStorage) на этом устройстве.
+const FIREBASE_CONFIG = {
+  apiKey: "",
+  authDomain: "",
+  projectId: "",
+  storageBucket: "",
+  messagingSenderId: "",
+  appId: ""
+};
+
+// 2. Настройки парка аттракционов
+const PARK = {
+  name: "Вираж",
+  fullName: "Парк аттракционов «Вираж»",
+  slogan: "Всесезонный крытый парк развлечений",
+  address: "г. Москва, Парковая ул., д. 7",
+  phone: "+7 (495) 100-20-30",
+  openHour: 10,        // начало работы парка (час)
+  closeHour: 21,       // окончание работы парка (час)
+  daysAhead: 7,        // на сколько дней вперёд продаются билеты
+  maxTickets: 6,       // сколько билетов можно купить за один раз
+  stopSaleMinutes: 5   // за сколько минут до начала сеанса закрывается продажа
+};
+
+// 3. Сотрудники, которые входят в приложение по PIN-коду.
+// role: "operator" — оператор аттракциона, "manager" — начальник службы эксплуатации
+const EMPLOYEES = [
+  { id: "e1", name: "Ковалёв Дмитрий",    role: "operator", rideId: "coaster",  pin: "1111" },
+  { id: "e2", name: "Сафина Алина",       role: "operator", rideId: "tower",    pin: "2222" },
+  { id: "e3", name: "Лебедев Артём",      role: "operator", rideId: "wheel",    pin: "3333" },
+  { id: "e4", name: "Гусейнов Тимур",     role: "operator", rideId: "bumper",   pin: "4444" },
+  { id: "e5", name: "Ильина Ольга",       role: "operator", rideId: "carousel", pin: "5555" },
+  { id: "e6", name: "Никитин Павел",      role: "operator", rideId: "raft",     pin: "6666" },
+  { id: "m1", name: "Орлова Марина",      role: "manager",  rideId: null,       pin: "7777" }
+];
+
+</script>
+<script>
+// ===== Справочники: аттракционы и пункты ежедневного осмотра =====
+
+// Класс «Аттракцион»
+class Ride {
+  constructor(o) {
+    this.id = o.id;
+    this.name = o.name;
+    this.shortName = o.shortName;   // короткое название для списков
+    this.icon = o.icon;
+    this.group = o.group;           // extreme — экстрим, family — семейный, kids — детский
+    this.risk = o.risk;             // степень биомеханического риска: RB-1, RB-2, RB-3
+    this.description = o.description;
+    this.minHeight = o.minHeight;   // минимальный рост пассажира, см
+    this.minAge = o.minAge;         // минимальный возраст, лет
+    this.duration = o.duration;     // длительность сеанса, мин
+    this.interval = o.interval;     // как часто начинаются сеансы, мин
+    this.capacity = o.capacity;     // мест в одном сеансе
+    this.price = o.price;           // цена билета, ₽
+  }
+
+  // Текст ограничений для посетителя
+  limitsText() {
+    const parts = [];
+    if (this.minHeight) parts.push("рост от " + this.minHeight + " см");
+    if (this.minAge) parts.push("возраст от " + this.minAge + " лет");
+    return parts.length ? parts.join(", ") : "без ограничений";
+  }
+}
+
+const GROUPS = {
+  extreme: "Экстрим",
+  family: "Семейные",
+  kids: "Детские"
+};
+
+const RIDES = [
+  new Ride({ id: "coaster", name: "Американские горки «Вираж»", shortName: "Горки «Вираж»", icon: "🎢", group: "extreme", risk: "RB-1",
+    description: "Скоростная катальная гора с мёртвой петлёй и крутым спуском с высоты 20 м",
+    minHeight: 140, minAge: 12, duration: 4, interval: 20, capacity: 24, price: 650 }),
+  new Ride({ id: "tower", name: "Башня свободного падения «Ракета»", shortName: "Башня «Ракета»", icon: "🚀", group: "extreme", risk: "RB-1",
+    description: "Подъём под самый купол на высоту 25 м и свободное падение",
+    minHeight: 130, minAge: 12, duration: 3, interval: 20, capacity: 16, price: 550 }),
+  new Ride({ id: "wheel", name: "Колесо обозрения «Панорама»", shortName: "Колесо «Панорама»", icon: "🎡", group: "family", risk: "RB-2",
+    description: "Кабины на 6 человек, полный оборот за 12 минут, вид на весь парк под куполом",
+    minHeight: 0, minAge: 0, duration: 12, interval: 30, capacity: 48, price: 400 }),
+  new Ride({ id: "bumper", name: "Автодром", shortName: "Автодром", icon: "🚗", group: "family", risk: "RB-2",
+    description: "Электромобили с мягкими бамперами на крытой площадке",
+    minHeight: 120, minAge: 7, duration: 5, interval: 15, capacity: 20, price: 350 }),
+  new Ride({ id: "carousel", name: "Карусель «Лошадки»", shortName: "Карусель «Лошадки»", icon: "🎠", group: "kids", risk: "RB-3",
+    description: "Классическая двухъярусная карусель с музыкой. Дети до 5 лет — со взрослым",
+    minHeight: 90, minAge: 3, duration: 4, interval: 15, capacity: 30, price: 250 }),
+  new Ride({ id: "raft", name: "Водный сплав «Река»", shortName: "Сплав «Река»", icon: "🛶", group: "family", risk: "RB-2",
+    description: "Сплав на круглых лодках по искусственной реке с порогами и водопадом",
+    minHeight: 110, minAge: 6, duration: 8, interval: 30, capacity: 20, price: 450 })
+];
+
+function findRide(id) {
+  return RIDES.find(r => r.id === id);
+}
+
+// Пункты ежедневного осмотра аттракциона перед началом работы
+const CHECKLIST = [
+  { key: "fence",     text: "Ограждения, входные калитки и площадки посадки исправны" },
+  { key: "seats",     text: "Пассажирские места и кабины без повреждений" },
+  { key: "restraint", text: "Удерживающие устройства (ремни, рамы, замки) работают" },
+  { key: "brakes",    text: "Тормозная система и аварийная остановка проверены" },
+  { key: "test",      text: "Выполнен пробный пуск без пассажиров" },
+  { key: "signs",     text: "Таблички с правилами и ограничениями на месте" }
+];
+
+</script>
+<script>
+// ===== Хранение данных =====
+
+// Безопасный доступ к памяти браузера: если браузер запрещает localStorage
+// (например, во встроенном окне), данные хранятся в оперативной памяти до закрытия страницы
+function safeStorage(kind) {
+  try {
+    const st = window[kind];
+    st.setItem("_virazh_test", "1");
+    st.removeItem("_virazh_test");
+    return st;
+  } catch (e) {
+    const mem = {};
+    return {
+      getItem: k => (k in mem ? mem[k] : null),
+      setItem: (k, v) => { mem[k] = String(v); },
+      removeItem: k => { delete mem[k]; }
+    };
+  }
+}
+const LS = safeStorage("localStorage");
+const SS = safeStorage("sessionStorage");
+
+// Класс «Билет»
+class Ticket {
+  constructor(d) {
+    this.id = d.id || "";
+    this.code = d.code;               // код билета, он же содержимое QR-кода
+    this.rideId = d.rideId;
+    this.rideName = d.rideName;
+    this.date = d.date;               // "2026-12-20"
+    this.time = d.time;               // время начала сеанса "12:40"
+    this.qty = d.qty;                 // количество мест
+    this.price = d.price;             // цена одного билета
+    this.total = d.total;             // сумма
+    this.ownerName = d.ownerName;
+    this.phone = d.phone;             // только цифры, начиная с 7
+    this.status = d.status || "active";   // active, used, cancelled
+    this.createdAt = d.createdAt || Schedule.stamp();
+    this.usedAt = d.usedAt || "";
+    this.usedBy = d.usedBy || "";
+  }
+
+  // Случайный код из 6 символов (без похожих букв и цифр: O/0, I/1)
+  static makeCode() {
+    const abc = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+    let s = "";
+    for (let i = 0; i < 6; i++) s += abc[Math.floor(Math.random() * abc.length)];
+    return s;
+  }
+
+  toObject() {
+    const o = Object.assign({}, this);
+    delete o.id;
+    return o;
+  }
+}
+
+// Класс «Ежедневный осмотр»
+class Inspection {
+  constructor(d) {
+    this.id = d.id || "";
+    this.rideId = d.rideId;
+    this.rideName = d.rideName;
+    this.date = d.date;
+    this.time = d.time;
+    this.employee = d.employee;       // ФИО того, кто проводил осмотр
+    this.items = d.items || {};       // результаты по пунктам: { brakes: true, ... }
+    this.ok = d.ok;                   // true — аттракцион допущен к работе
+    this.comment = d.comment || "";
+  }
+  toObject() { const o = Object.assign({}, this); delete o.id; return o; }
+}
+
+// Класс «Неисправность»
+class Incident {
+  constructor(d) {
+    this.id = d.id || "";
+    this.rideId = d.rideId;
+    this.rideName = d.rideName;
+    this.date = d.date;
+    this.time = d.time;
+    this.description = d.description;
+    this.reportedBy = d.reportedBy;
+    this.status = d.status || "open";  // open — открыта, resolved — устранена
+    this.resolvedAt = d.resolvedAt || "";
+    this.resolvedBy = d.resolvedBy || "";
+  }
+  toObject() { const o = Object.assign({}, this); delete o.id; return o; }
+}
+
+// ---------- Хранилище в памяти браузера (демо-режим) ----------
+class LocalStore {
+  constructor() { this.prefix = "virazh_"; }
+
+  _get(name) {
+    try { return JSON.parse(LS.getItem(this.prefix + name)) || []; }
+    catch (e) { return []; }
+  }
+  _set(name, list) {
+    try { LS.setItem(this.prefix + name, JSON.stringify(list)); }
+    catch (e) { console.warn("Память браузера заполнена. Сбросьте демо-данные в сводке руководителя."); }
+  }
+  _add(name, obj) {
+    const list = this._get(name);
+    const id = name[0] + Date.now() + Math.floor(Math.random() * 1000);
+    list.push(Object.assign({ id: id }, obj.toObject()));
+    this._set(name, list);
+    return id;
+  }
+  _update(name, id, fields) {
+    const list = this._get(name);
+    const item = list.find(x => x.id === id);
+    if (item) { Object.assign(item, fields); this._set(name, list); }
+  }
+
+  async addTicket(t) { t.id = this._add("tickets", t); return t.id; }
+  async getTicketsByDate(date) { return this._get("tickets").filter(t => t.date === date).map(t => new Ticket(t)); }
+  async getTicketsByPhone(phone) { return this._get("tickets").filter(t => t.phone === phone).map(t => new Ticket(t)); }
+  async findTicketByCode(code) {
+    const t = this._get("tickets").find(x => x.code === code);
+    return t ? new Ticket(t) : null;
+  }
+  async updateTicket(id, fields) { this._update("tickets", id, fields); }
+
+  async getRideStates() {
+    const obj = {};
+    this._get("rides").forEach(r => obj[r.id] = r);
+    return obj;
+  }
+  async setRideState(rideId, state) {
+    const list = this._get("rides").filter(r => r.id !== rideId);
+    list.push(Object.assign({ id: rideId }, state));
+    this._set("rides", list);
+  }
+
+  async addInspection(i) { i.id = this._add("inspections", i); return i.id; }
+  async getInspectionsByDate(date) { return this._get("inspections").filter(i => i.date === date).map(i => new Inspection(i)); }
+
+  async addIncident(i) { i.id = this._add("incidents", i); return i.id; }
+  async getIncidents() { return this._get("incidents").map(i => new Incident(i)); }
+  async updateIncident(id, fields) { this._update("incidents", id, fields); }
+
+  // Полная очистка демо-данных
+  reset() {
+    ["tickets", "rides", "inspections", "incidents", "seeded"].forEach(n => LS.removeItem(this.prefix + n));
+  }
+}
+
+// ---------- Хранилище в облаке Firebase Firestore ----------
+class FirebaseStore {
+  constructor(db) {
+    this.db = db;
+    this.tickets = db.collection("tickets");
+    this.rides = db.collection("rides");
+    this.inspections = db.collection("inspections");
+    this.incidents = db.collection("incidents");
+  }
+  // Превращает ответ базы в массив объектов нужного класса
+  _list(snap, Cls) {
+    return snap.docs.map(d => new Cls(Object.assign({ id: d.id }, d.data())));
+  }
+
+  async addTicket(t) {
+    const ref = await this.tickets.add(t.toObject());
+    t.id = ref.id;
+    return ref.id;
+  }
+  async getTicketsByDate(date) {
+    return this._list(await this.tickets.where("date", "==", date).get(), Ticket);
+  }
+  async getTicketsByPhone(phone) {
+    return this._list(await this.tickets.where("phone", "==", phone).get(), Ticket);
+  }
+  async findTicketByCode(code) {
+    const list = this._list(await this.tickets.where("code", "==", code).get(), Ticket);
+    return list[0] || null;
+  }
+  async updateTicket(id, fields) {
+    await this.tickets.doc(id).update(fields);
+  }
+
+  async getRideStates() {
+    const snap = await this.rides.get();
+    const obj = {};
+    snap.docs.forEach(d => obj[d.id] = Object.assign({ id: d.id }, d.data()));
+    return obj;
+  }
+  async setRideState(rideId, state) {
+    await this.rides.doc(rideId).set(state);
+  }
+
+  async addInspection(i) {
+    const ref = await this.inspections.add(i.toObject());
+    return ref.id;
+  }
+  async getInspectionsByDate(date) {
+    return this._list(await this.inspections.where("date", "==", date).get(), Inspection);
+  }
+
+  async addIncident(i) {
+    const ref = await this.incidents.add(i.toObject());
+    return ref.id;
+  }
+  async getIncidents() {
+    return this._list(await this.incidents.get(), Incident);
+  }
+  async updateIncident(id, fields) {
+    await this.incidents.doc(id).update(fields);
+  }
+}
+
+// Загрузка библиотеки Firebase с сервера Google (только если заданы настройки)
+function loadScript(src) {
+  return new Promise((ok, fail) => {
+    const s = document.createElement("script");
+    s.src = src; s.onload = ok; s.onerror = fail;
+    document.head.appendChild(s);
+  });
+}
+
+// Выбор хранилища: облако, если заданы настройки Firebase, иначе демо-режим
+async function createStore() {
+  if (FIREBASE_CONFIG.apiKey) {
+    try {
+      const v = "10.12.2";
+      await loadScript("https://www.gstatic.com/firebasejs/" + v + "/firebase-app-compat.js");
+      await loadScript("https://www.gstatic.com/firebasejs/" + v + "/firebase-firestore-compat.js");
+      firebase.initializeApp(FIREBASE_CONFIG);
+      return { store: new FirebaseStore(firebase.firestore()), online: true };
+    } catch (e) {
+      console.log("Firebase не запустился, включён демо-режим:", e);
+    }
+  }
+  const store = new LocalStore();
+  seedDemo(store);
+  return { store: store, online: false };
+}
+
+// ---------- Демонстрационные данные ----------
+// Заполняются один раз при первом запуске в демо-режиме,
+// чтобы журнал и сводка руководителя не были пустыми.
+function seedDemo(store) {
+  if (LS.getItem(store.prefix + "seeded")) return;
+
+  let seed = 7;
+  const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+  const names = ["Анна", "Сергей", "Мария", "Игорь", "Елена", "Кирилл", "Дарья", "Максим", "Ольга", "Роман", "Виктория", "Глеб"];
+  const now = new Date();
+  const nowMin = now.getHours() * 60 + now.getMinutes();
+  const tickets = [], inspections = [], incidents = [], rides = [];
+  const pad = n => String(n).padStart(2, "0");
+  let n = 0;
+
+  const addTicket = (ride, date, time, qty, status, name, phone) => {
+    n++;
+    tickets.push({
+      id: "t_demo" + n, code: Ticket.makeCode(), rideId: ride.id, rideName: ride.name, date: date, time: time,
+      qty: qty, price: ride.price, total: ride.price * qty, ownerName: name, phone: phone, status: status,
+      createdAt: date + "T09:00:00", usedAt: status === "used" ? date + "T" + time + ":00" : "",
+      usedBy: status === "used" ? EMPLOYEES.find(e => e.rideId === ride.id).name : ""
+    });
+  };
+
+  for (let back = 4; back >= 0; back--) {
+    const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - back);
+    const date = Schedule.toKey(d);
+    RIDES.forEach(ride => {
+      // Водный сплав сломался вчера — сегодня по нему продаж нет
+      if (ride.id === "raft" && back === 0) return;
+      inspections.push({
+        id: "i_demo" + date + ride.id, rideId: ride.id, rideName: ride.name, date: date, time: "09:" + pad(10 + Math.floor(rnd() * 40)),
+        employee: EMPLOYEES.find(e => e.rideId === ride.id).name,
+        items: Object.fromEntries(CHECKLIST.map(c => [c.key, true])), ok: true, comment: ""
+      });
+      const sessions = new Schedule(PARK, store).getSessions(ride);
+      sessions.forEach(time => {
+        const [h, m] = time.split(":").map(Number);
+        const passed = back > 0 || h * 60 + m < nowMin;
+        // Башня сегодня ещё не прошла осмотр — прошедших сеансов по ней не было
+        if (ride.id === "tower" && back === 0 && passed) return;
+        // Загрузка сеанса: днём и вечером больше, на будущие сеансы продано меньше
+        const peak = (h >= 13 && h <= 18) ? 0.35 : 0.15;
+        const weekend = [0, 6].includes(d.getDay()) ? 0.2 : 0;
+        let target = Math.round(ride.capacity * (passed ? 0.2 + peak + weekend + rnd() * 0.25 : 0.1 + rnd() * 0.3));
+        while (target > 0) {
+          const qty = Math.min(target, 1 + Math.floor(rnd() * 6));
+          target -= qty;
+          // Вчера после поломки сплава в 16:20 оставшиеся билеты были отменены
+          const cancelled = rnd() < 0.04 || (ride.id === "raft" && back === 1 && time > "16:20");
+          addTicket(ride, date, time, qty, cancelled ? "cancelled" : (passed ? "used" : "active"),
+            names[Math.floor(rnd() * names.length)], "7916" + String(1000000 + Math.floor(rnd() * 8999999)));
+        }
+      });
+    });
+  }
+
+  const today = Schedule.toKey(now);
+  const day = k => Schedule.toKey(new Date(now.getFullYear(), now.getMonth(), now.getDate() + k));
+
+  // Сегодня осмотр уже прошли все, кроме башни «Ракета» (её осматривают в приложении) и сломанного сплава
+  const todayIns = inspections.filter(i => i.date === today && i.rideId === "tower");
+  todayIns.forEach(i => inspections.splice(inspections.indexOf(i), 1));
+  RIDES.forEach(r => {
+    if (r.id === "tower") rides.push({ id: r.id, status: "wait", date: today, updatedAt: today + "T08:00:00", note: "" });
+    else if (r.id === "raft") rides.push({ id: r.id, status: "broken", date: day(-1), updatedAt: day(-1) + "T16:20:00", note: "Неисправность насоса" });
+    else rides.push({ id: r.id, status: "open", date: today, updatedAt: today + "T09:40:00", note: "" });
+  });
+
+  incidents.push({
+    id: "x_demo1", rideId: "raft", rideName: findRide("raft").name, date: day(-1), time: "16:20",
+    description: "Не работает насос подачи воды в канал, лодки остановились. Пассажиры высажены на станции.",
+    reportedBy: "Никитин Павел", status: "open", resolvedAt: "", resolvedBy: ""
+  });
+  incidents.push({
+    id: "x_demo2", rideId: "bumper", rideName: findRide("bumper").name, date: day(-4), time: "13:05",
+    description: "Электромобиль № 7 не реагирует на педаль газа. Выведен с площадки.",
+    reportedBy: "Гусейнов Тимур", status: "resolved", resolvedAt: day(-4) + "T15:30:00", resolvedBy: "Орлова Марина"
+  });
+
+  // Билеты демонстрационного посетителя (телефон +7 900 123-45-67)
+  const demoPhone = "79001234567";
+  const lastTime = rideKey => { const s = new Schedule(PARK, store).getSessions(findRide(rideKey)); return s[s.length - 1]; };
+  addTicket(findRide("coaster"), day(-3), "15:20", 2, "used", "Ислам", demoPhone);
+  addTicket(findRide("bumper"), day(-3), "16:00", 2, "used", "Ислам", demoPhone);
+  addTicket(findRide("raft"), day(-1), "17:00", 3, "cancelled", "Ислам", demoPhone);
+  addTicket(findRide("wheel"), today, lastTime("wheel"), 3, "active", "Ислам", demoPhone);
+  addTicket(findRide("carousel"), day(1), "12:00", 1, "active", "Ислам", demoPhone);
+
+  store._set("tickets", tickets);
+  store._set("inspections", inspections);
+  store._set("incidents", incidents);
+  store._set("rides", rides);
+  LS.setItem(store.prefix + "seeded", "1");
+}
+
+</script>
+<script>
+// ===== Расписание сеансов и свободные места =====
+class Schedule {
+  constructor(settings, store) {
+    this.s = settings;
+    this.store = store;
+  }
+
+  // Дата в формате "ГГГГ-ММ-ДД"
+  static toKey(d) {
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  }
+  static todayKey() { return Schedule.toKey(new Date()); }
+
+  // "12:40" -> 760 минут от начала суток
+  static toMinutes(time) {
+    const [h, m] = time.split(":").map(Number);
+    return h * 60 + m;
+  }
+  static nowMinutes() {
+    const d = new Date();
+    return d.getHours() * 60 + d.getMinutes();
+  }
+  // Отметка времени по местному времени: "2026-12-20T12:07:31"
+  static stamp() {
+    const d = new Date();
+    return Schedule.toKey(d) + "T" + d.toTimeString().slice(0, 8);
+  }
+  static fromMinutes(min) {
+    return String(Math.floor(min / 60)).padStart(2, "0") + ":" + String(min % 60).padStart(2, "0");
+  }
+
+  // Дни, на которые продаются билеты: сегодня и ещё daysAhead - 1 дней
+  getDays() {
+    const days = [];
+    const t = new Date();
+    for (let i = 0; i < this.s.daysAhead; i++) days.push(new Date(t.getFullYear(), t.getMonth(), t.getDate() + i));
+    return days;
+  }
+
+  // Все сеансы аттракциона за день: от открытия парка с шагом interval,
+  // последний сеанс должен закончиться до закрытия парка
+  getSessions(ride) {
+    const list = [];
+    const end = this.s.closeHour * 60;
+    for (let t = this.s.openHour * 60; t + ride.duration <= end; t += ride.interval) list.push(Schedule.fromMinutes(t));
+    return list;
+  }
+
+  // Занятые места по каждому сеансу: { "12:40": 5, ... }
+  async getBusySeats(ride, date) {
+    const tickets = await this.store.getTicketsByDate(date);
+    const busy = {};
+    tickets
+      .filter(t => t.rideId === ride.id && t.status !== "cancelled")
+      .forEach(t => busy[t.time] = (busy[t.time] || 0) + t.qty);
+    return busy;
+  }
+
+  // Сеансы с количеством свободных мест. Для сегодняшнего дня
+  // убираются сеансы, продажа на которые уже закрыта
+  async getSessionsWithSeats(ride, date) {
+    const busy = await this.getBusySeats(ride, date);
+    const isToday = date === Schedule.todayKey();
+    const now = Schedule.nowMinutes();
+    return this.getSessions(ride)
+      .filter(time => !isToday || Schedule.toMinutes(time) - this.s.stopSaleMinutes > now)
+      .map(time => ({ time: time, free: Math.max(0, ride.capacity - (busy[time] || 0)) }));
+  }
+
+  async getFreeSeats(ride, date, time) {
+    const busy = await this.getBusySeats(ride, date);
+    return ride.capacity - (busy[time] || 0);
+  }
+}
+
+</script>
+<script>
+//---------------------------------------------------------------------
+//
+// QR Code Generator for JavaScript
+//
+// Copyright (c) 2009 Kazuhiko Arase
+//
+// URL: http://www.d-project.com/
+//
+// Licensed under the MIT license:
+//  http://www.opensource.org/licenses/mit-license.php
+//
+// The word 'QR Code' is registered trademark of
+// DENSO WAVE INCORPORATED
+//  http://www.denso-wave.com/qrcode/faqpatent-e.html
+//
+//---------------------------------------------------------------------
+
+var qrcode = function() {
+
+  //---------------------------------------------------------------------
+  // qrcode
+  //---------------------------------------------------------------------
+
+  /**
+   * qrcode
+   * @param typeNumber 1 to 40
+   * @param errorCorrectionLevel 'L','M','Q','H'
+   */
+  var qrcode = function(typeNumber, errorCorrectionLevel) {
+
+    var PAD0 = 0xEC;
+    var PAD1 = 0x11;
+
+    var _typeNumber = typeNumber;
+    var _errorCorrectionLevel = QRErrorCorrectionLevel[errorCorrectionLevel];
+    var _modules = null;
+    var _moduleCount = 0;
+    var _dataCache = null;
+    var _dataList = [];
+
+    var _this = {};
+
+    var makeImpl = function(test, maskPattern) {
+
+      _moduleCount = _typeNumber * 4 + 17;
+      _modules = function(moduleCount) {
+        var modules = new Array(moduleCount);
+        for (var row = 0; row < moduleCount; row += 1) {
+          modules[row] = new Array(moduleCount);
+          for (var col = 0; col < moduleCount; col += 1) {
+            modules[row][col] = null;
+          }
+        }
+        return modules;
+      }(_moduleCount);
+
+      setupPositionProbePattern(0, 0);
+      setupPositionProbePattern(_moduleCount - 7, 0);
+      setupPositionProbePattern(0, _moduleCount - 7);
+      setupPositionAdjustPattern();
+      setupTimingPattern();
+      setupTypeInfo(test, maskPattern);
+
+      if (_typeNumber >= 7) {
+        setupTypeNumber(test);
+      }
+
+      if (_dataCache == null) {
+        _dataCache = createData(_typeNumber, _errorCorrectionLevel, _dataList);
+      }
+
+      mapData(_dataCache, maskPattern);
+    };
+
+    var setupPositionProbePattern = function(row, col) {
+
+      for (var r = -1; r <= 7; r += 1) {
+
+        if (row + r <= -1 || _moduleCount <= row + r) continue;
+
+        for (var c = -1; c <= 7; c += 1) {
+
+          if (col + c <= -1 || _moduleCount <= col + c) continue;
+
+          if ( (0 <= r && r <= 6 && (c == 0 || c == 6) )
+              || (0 <= c && c <= 6 && (r == 0 || r == 6) )
+              || (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+            _modules[row + r][col + c] = true;
+          } else {
+            _modules[row + r][col + c] = false;
+          }
+        }
+      }
+    };
+
+    var getBestMaskPattern = function() {
+
+      var minLostPoint = 0;
+      var pattern = 0;
+
+      for (var i = 0; i < 8; i += 1) {
+
+        makeImpl(true, i);
+
+        var lostPoint = QRUtil.getLostPoint(_this);
+
+        if (i == 0 || minLostPoint > lostPoint) {
+          minLostPoint = lostPoint;
+          pattern = i;
+        }
+      }
+
+      return pattern;
+    };
+
+    var setupTimingPattern = function() {
+
+      for (var r = 8; r < _moduleCount - 8; r += 1) {
+        if (_modules[r][6] != null) {
+          continue;
+        }
+        _modules[r][6] = (r % 2 == 0);
+      }
+
+      for (var c = 8; c < _moduleCount - 8; c += 1) {
+        if (_modules[6][c] != null) {
+          continue;
+        }
+        _modules[6][c] = (c % 2 == 0);
+      }
+    };
+
+    var setupPositionAdjustPattern = function() {
+
+      var pos = QRUtil.getPatternPosition(_typeNumber);
+
+      for (var i = 0; i < pos.length; i += 1) {
+
+        for (var j = 0; j < pos.length; j += 1) {
+
+          var row = pos[i];
+          var col = pos[j];
+
+          if (_modules[row][col] != null) {
+            continue;
+          }
+
+          for (var r = -2; r <= 2; r += 1) {
+
+            for (var c = -2; c <= 2; c += 1) {
+
+              if (r == -2 || r == 2 || c == -2 || c == 2
+                  || (r == 0 && c == 0) ) {
+                _modules[row + r][col + c] = true;
+              } else {
+                _modules[row + r][col + c] = false;
+              }
+            }
+          }
+        }
+      }
+    };
+
+    var setupTypeNumber = function(test) {
+
+      var bits = QRUtil.getBCHTypeNumber(_typeNumber);
+
+      for (var i = 0; i < 18; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        _modules[Math.floor(i / 3)][i % 3 + _moduleCount - 8 - 3] = mod;
+      }
+
+      for (var i = 0; i < 18; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        _modules[i % 3 + _moduleCount - 8 - 3][Math.floor(i / 3)] = mod;
+      }
+    };
+
+    var setupTypeInfo = function(test, maskPattern) {
+
+      var data = (_errorCorrectionLevel << 3) | maskPattern;
+      var bits = QRUtil.getBCHTypeInfo(data);
+
+      // vertical
+      for (var i = 0; i < 15; i += 1) {
+
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+
+        if (i < 6) {
+          _modules[i][8] = mod;
+        } else if (i < 8) {
+          _modules[i + 1][8] = mod;
+        } else {
+          _modules[_moduleCount - 15 + i][8] = mod;
+        }
+      }
+
+      // horizontal
+      for (var i = 0; i < 15; i += 1) {
+
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+
+        if (i < 8) {
+          _modules[8][_moduleCount - i - 1] = mod;
+        } else if (i < 9) {
+          _modules[8][15 - i - 1 + 1] = mod;
+        } else {
+          _modules[8][15 - i - 1] = mod;
+        }
+      }
+
+      // fixed module
+      _modules[_moduleCount - 8][8] = (!test);
+    };
+
+    var mapData = function(data, maskPattern) {
+
+      var inc = -1;
+      var row = _moduleCount - 1;
+      var bitIndex = 7;
+      var byteIndex = 0;
+      var maskFunc = QRUtil.getMaskFunction(maskPattern);
+
+      for (var col = _moduleCount - 1; col > 0; col -= 2) {
+
+        if (col == 6) col -= 1;
+
+        while (true) {
+
+          for (var c = 0; c < 2; c += 1) {
+
+            if (_modules[row][col - c] == null) {
+
+              var dark = false;
+
+              if (byteIndex < data.length) {
+                dark = ( ( (data[byteIndex] >>> bitIndex) & 1) == 1);
+              }
+
+              var mask = maskFunc(row, col - c);
+
+              if (mask) {
+                dark = !dark;
+              }
+
+              _modules[row][col - c] = dark;
+              bitIndex -= 1;
+
+              if (bitIndex == -1) {
+                byteIndex += 1;
+                bitIndex = 7;
+              }
+            }
+          }
+
+          row += inc;
+
+          if (row < 0 || _moduleCount <= row) {
+            row -= inc;
+            inc = -inc;
+            break;
+          }
+        }
+      }
+    };
+
+    var createBytes = function(buffer, rsBlocks) {
+
+      var offset = 0;
+
+      var maxDcCount = 0;
+      var maxEcCount = 0;
+
+      var dcdata = new Array(rsBlocks.length);
+      var ecdata = new Array(rsBlocks.length);
+
+      for (var r = 0; r < rsBlocks.length; r += 1) {
+
+        var dcCount = rsBlocks[r].dataCount;
+        var ecCount = rsBlocks[r].totalCount - dcCount;
+
+        maxDcCount = Math.max(maxDcCount, dcCount);
+        maxEcCount = Math.max(maxEcCount, ecCount);
+
+        dcdata[r] = new Array(dcCount);
+
+        for (var i = 0; i < dcdata[r].length; i += 1) {
+          dcdata[r][i] = 0xff & buffer.getBuffer()[i + offset];
+        }
+        offset += dcCount;
+
+        var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+        var rawPoly = qrPolynomial(dcdata[r], rsPoly.getLength() - 1);
+
+        var modPoly = rawPoly.mod(rsPoly);
+        ecdata[r] = new Array(rsPoly.getLength() - 1);
+        for (var i = 0; i < ecdata[r].length; i += 1) {
+          var modIndex = i + modPoly.getLength() - ecdata[r].length;
+          ecdata[r][i] = (modIndex >= 0)? modPoly.getAt(modIndex) : 0;
+        }
+      }
+
+      var totalCodeCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalCodeCount += rsBlocks[i].totalCount;
+      }
+
+      var data = new Array(totalCodeCount);
+      var index = 0;
+
+      for (var i = 0; i < maxDcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < dcdata[r].length) {
+            data[index] = dcdata[r][i];
+            index += 1;
+          }
+        }
+      }
+
+      for (var i = 0; i < maxEcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < ecdata[r].length) {
+            data[index] = ecdata[r][i];
+            index += 1;
+          }
+        }
+      }
+
+      return data;
+    };
+
+    var createData = function(typeNumber, errorCorrectionLevel, dataList) {
+
+      var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectionLevel);
+
+      var buffer = qrBitBuffer();
+
+      for (var i = 0; i < dataList.length; i += 1) {
+        var data = dataList[i];
+        buffer.put(data.getMode(), 4);
+        buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
+        data.write(buffer);
+      }
+
+      // calc num max data.
+      var totalDataCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalDataCount += rsBlocks[i].dataCount;
+      }
+
+      if (buffer.getLengthInBits() > totalDataCount * 8) {
+        throw 'code length overflow. ('
+          + buffer.getLengthInBits()
+          + '>'
+          + totalDataCount * 8
+          + ')';
+      }
+
+      // end code
+      if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+        buffer.put(0, 4);
+      }
+
+      // padding
+      while (buffer.getLengthInBits() % 8 != 0) {
+        buffer.putBit(false);
+      }
+
+      // padding
+      while (true) {
+
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD0, 8);
+
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD1, 8);
+      }
+
+      return createBytes(buffer, rsBlocks);
+    };
+
+    _this.addData = function(data, mode) {
+
+      mode = mode || 'Byte';
+
+      var newData = null;
+
+      switch(mode) {
+      case 'Numeric' :
+        newData = qrNumber(data);
+        break;
+      case 'Alphanumeric' :
+        newData = qrAlphaNum(data);
+        break;
+      case 'Byte' :
+        newData = qr8BitByte(data);
+        break;
+      case 'Kanji' :
+        newData = qrKanji(data);
+        break;
+      default :
+        throw 'mode:' + mode;
+      }
+
+      _dataList.push(newData);
+      _dataCache = null;
+    };
+
+    _this.isDark = function(row, col) {
+      if (row < 0 || _moduleCount <= row || col < 0 || _moduleCount <= col) {
+        throw row + ',' + col;
+      }
+      return _modules[row][col];
+    };
+
+    _this.getModuleCount = function() {
+      return _moduleCount;
+    };
+
+    _this.make = function() {
+      if (_typeNumber < 1) {
+        var typeNumber = 1;
+
+        for (; typeNumber < 40; typeNumber++) {
+          var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, _errorCorrectionLevel);
+          var buffer = qrBitBuffer();
+
+          for (var i = 0; i < _dataList.length; i++) {
+            var data = _dataList[i];
+            buffer.put(data.getMode(), 4);
+            buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
+            data.write(buffer);
+          }
+
+          var totalDataCount = 0;
+          for (var i = 0; i < rsBlocks.length; i++) {
+            totalDataCount += rsBlocks[i].dataCount;
+          }
+
+          if (buffer.getLengthInBits() <= totalDataCount * 8) {
+            break;
+          }
+        }
+
+        _typeNumber = typeNumber;
+      }
+
+      makeImpl(false, getBestMaskPattern() );
+    };
+
+    _this.createTableTag = function(cellSize, margin) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var qrHtml = '';
+
+      qrHtml += '<table style="';
+      qrHtml += ' border-width: 0px; border-style: none;';
+      qrHtml += ' border-collapse: collapse;';
+      qrHtml += ' padding: 0px; margin: ' + margin + 'px;';
+      qrHtml += '">';
+      qrHtml += '<tbody>';
+
+      for (var r = 0; r < _this.getModuleCount(); r += 1) {
+
+        qrHtml += '<tr>';
+
+        for (var c = 0; c < _this.getModuleCount(); c += 1) {
+          qrHtml += '<td style="';
+          qrHtml += ' border-width: 0px; border-style: none;';
+          qrHtml += ' border-collapse: collapse;';
+          qrHtml += ' padding: 0px; margin: 0px;';
+          qrHtml += ' width: ' + cellSize + 'px;';
+          qrHtml += ' height: ' + cellSize + 'px;';
+          qrHtml += ' background-color: ';
+          qrHtml += _this.isDark(r, c)? '#000000' : '#ffffff';
+          qrHtml += ';';
+          qrHtml += '"/>';
+        }
+
+        qrHtml += '</tr>';
+      }
+
+      qrHtml += '</tbody>';
+      qrHtml += '</table>';
+
+      return qrHtml;
+    };
+
+    _this.createSvgTag = function(cellSize, margin, alt, title) {
+
+      var opts = {};
+      if (typeof arguments[0] == 'object') {
+        // Called by options.
+        opts = arguments[0];
+        // overwrite cellSize and margin.
+        cellSize = opts.cellSize;
+        margin = opts.margin;
+        alt = opts.alt;
+        title = opts.title;
+      }
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      // Compose alt property surrogate
+      alt = (typeof alt === 'string') ? {text: alt} : alt || {};
+      alt.text = alt.text || null;
+      alt.id = (alt.text) ? alt.id || 'qrcode-description' : null;
+
+      // Compose title property surrogate
+      title = (typeof title === 'string') ? {text: title} : title || {};
+      title.text = title.text || null;
+      title.id = (title.text) ? title.id || 'qrcode-title' : null;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var c, mc, r, mr, qrSvg='', rect;
+
+      rect = 'l' + cellSize + ',0 0,' + cellSize +
+        ' -' + cellSize + ',0 0,-' + cellSize + 'z ';
+
+      qrSvg += '<svg version="1.1" xmlns="http://www.w3.org/2000/svg"';
+      qrSvg += !opts.scalable ? ' width="' + size + 'px" height="' + size + 'px"' : '';
+      qrSvg += ' viewBox="0 0 ' + size + ' ' + size + '" ';
+      qrSvg += ' preserveAspectRatio="xMinYMin meet"';
+      qrSvg += (title.text || alt.text) ? ' role="img" aria-labelledby="' +
+          escapeXml([title.id, alt.id].join(' ').trim() ) + '"' : '';
+      qrSvg += '>';
+      qrSvg += (title.text) ? '<title id="' + escapeXml(title.id) + '">' +
+          escapeXml(title.text) + '</title>' : '';
+      qrSvg += (alt.text) ? '<description id="' + escapeXml(alt.id) + '">' +
+          escapeXml(alt.text) + '</description>' : '';
+      qrSvg += '<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>';
+      qrSvg += '<path d="';
+
+      for (r = 0; r < _this.getModuleCount(); r += 1) {
+        mr = r * cellSize + margin;
+        for (c = 0; c < _this.getModuleCount(); c += 1) {
+          if (_this.isDark(r, c) ) {
+            mc = c*cellSize+margin;
+            qrSvg += 'M' + mc + ',' + mr + rect;
+          }
+        }
+      }
+
+      qrSvg += '" stroke="transparent" fill="black"/>';
+      qrSvg += '</svg>';
+
+      return qrSvg;
+    };
+
+    _this.createDataURL = function(cellSize, margin) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      return createDataURL(size, size, function(x, y) {
+        if (min <= x && x < max && min <= y && y < max) {
+          var c = Math.floor( (x - min) / cellSize);
+          var r = Math.floor( (y - min) / cellSize);
+          return _this.isDark(r, c)? 0 : 1;
+        } else {
+          return 1;
+        }
+      } );
+    };
+
+    _this.createImgTag = function(cellSize, margin, alt) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+
+      var img = '';
+      img += '<img';
+      img += '\u0020src="';
+      img += _this.createDataURL(cellSize, margin);
+      img += '"';
+      img += '\u0020width="';
+      img += size;
+      img += '"';
+      img += '\u0020height="';
+      img += size;
+      img += '"';
+      if (alt) {
+        img += '\u0020alt="';
+        img += escapeXml(alt);
+        img += '"';
+      }
+      img += '/>';
+
+      return img;
+    };
+
+    var escapeXml = function(s) {
+      var escaped = '';
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charAt(i);
+        switch(c) {
+        case '<': escaped += '&lt;'; break;
+        case '>': escaped += '&gt;'; break;
+        case '&': escaped += '&amp;'; break;
+        case '"': escaped += '&quot;'; break;
+        default : escaped += c; break;
+        }
+      }
+      return escaped;
+    };
+
+    var _createHalfASCII = function(margin) {
+      var cellSize = 1;
+      margin = (typeof margin == 'undefined')? cellSize * 2 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      var y, x, r1, r2, p;
+
+      var blocks = {
+        '██': '█',
+        '█ ': '▀',
+        ' █': '▄',
+        '  ': ' '
+      };
+
+      var blocksLastLineNoMargin = {
+        '██': '▀',
+        '█ ': '▀',
+        ' █': ' ',
+        '  ': ' '
+      };
+
+      var ascii = '';
+      for (y = 0; y < size; y += 2) {
+        r1 = Math.floor((y - min) / cellSize);
+        r2 = Math.floor((y + 1 - min) / cellSize);
+        for (x = 0; x < size; x += 1) {
+          p = '█';
+
+          if (min <= x && x < max && min <= y && y < max && _this.isDark(r1, Math.floor((x - min) / cellSize))) {
+            p = ' ';
+          }
+
+          if (min <= x && x < max && min <= y+1 && y+1 < max && _this.isDark(r2, Math.floor((x - min) / cellSize))) {
+            p += ' ';
+          }
+          else {
+            p += '█';
+          }
+
+          // Output 2 characters per pixel, to create full square. 1 character per pixels gives only half width of square.
+          ascii += (margin < 1 && y+1 >= max) ? blocksLastLineNoMargin[p] : blocks[p];
+        }
+
+        ascii += '\n';
+      }
+
+      if (size % 2 && margin > 0) {
+        return ascii.substring(0, ascii.length - size - 1) + Array(size+1).join('▀');
+      }
+
+      return ascii.substring(0, ascii.length-1);
+    };
+
+    _this.createASCII = function(cellSize, margin) {
+      cellSize = cellSize || 1;
+
+      if (cellSize < 2) {
+        return _createHalfASCII(margin);
+      }
+
+      cellSize -= 1;
+      margin = (typeof margin == 'undefined')? cellSize * 2 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      var y, x, r, p;
+
+      var white = Array(cellSize+1).join('██');
+      var black = Array(cellSize+1).join('  ');
+
+      var ascii = '';
+      var line = '';
+      for (y = 0; y < size; y += 1) {
+        r = Math.floor( (y - min) / cellSize);
+        line = '';
+        for (x = 0; x < size; x += 1) {
+          p = 1;
+
+          if (min <= x && x < max && min <= y && y < max && _this.isDark(r, Math.floor((x - min) / cellSize))) {
+            p = 0;
+          }
+
+          // Output 2 characters per pixel, to create full square. 1 character per pixels gives only half width of square.
+          line += p ? white : black;
+        }
+
+        for (r = 0; r < cellSize; r += 1) {
+          ascii += line + '\n';
+        }
+      }
+
+      return ascii.substring(0, ascii.length-1);
+    };
+
+    _this.renderTo2dContext = function(context, cellSize) {
+      cellSize = cellSize || 2;
+      var length = _this.getModuleCount();
+      for (var row = 0; row < length; row++) {
+        for (var col = 0; col < length; col++) {
+          context.fillStyle = _this.isDark(row, col) ? 'black' : 'white';
+          context.fillRect(col * cellSize, row * cellSize, cellSize, cellSize);
+        }
+      }
+    }
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrcode.stringToBytes
+  //---------------------------------------------------------------------
+
+  qrcode.stringToBytesFuncs = {
+    'default' : function(s) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charCodeAt(i);
+        bytes.push(c & 0xff);
+      }
+      return bytes;
+    }
+  };
+
+  qrcode.stringToBytes = qrcode.stringToBytesFuncs['default'];
+
+  //---------------------------------------------------------------------
+  // qrcode.createStringToBytes
+  //---------------------------------------------------------------------
+
+  /**
+   * @param unicodeData base64 string of byte array.
+   * [16bit Unicode],[16bit Bytes], ...
+   * @param numChars
+   */
+  qrcode.createStringToBytes = function(unicodeData, numChars) {
+
+    // create conversion map.
+
+    var unicodeMap = function() {
+
+      var bin = base64DecodeInputStream(unicodeData);
+      var read = function() {
+        var b = bin.read();
+        if (b == -1) throw 'eof';
+        return b;
+      };
+
+      var count = 0;
+      var unicodeMap = {};
+      while (true) {
+        var b0 = bin.read();
+        if (b0 == -1) break;
+        var b1 = read();
+        var b2 = read();
+        var b3 = read();
+        var k = String.fromCharCode( (b0 << 8) | b1);
+        var v = (b2 << 8) | b3;
+        unicodeMap[k] = v;
+        count += 1;
+      }
+      if (count != numChars) {
+        throw count + ' != ' + numChars;
+      }
+
+      return unicodeMap;
+    }();
+
+    var unknownChar = '?'.charCodeAt(0);
+
+    return function(s) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charCodeAt(i);
+        if (c < 128) {
+          bytes.push(c);
+        } else {
+          var b = unicodeMap[s.charAt(i)];
+          if (typeof b == 'number') {
+            if ( (b & 0xff) == b) {
+              // 1byte
+              bytes.push(b);
+            } else {
+              // 2bytes
+              bytes.push(b >>> 8);
+              bytes.push(b & 0xff);
+            }
+          } else {
+            bytes.push(unknownChar);
+          }
+        }
+      }
+      return bytes;
+    };
+  };
+
+  //---------------------------------------------------------------------
+  // QRMode
+  //---------------------------------------------------------------------
+
+  var QRMode = {
+    MODE_NUMBER :    1 << 0,
+    MODE_ALPHA_NUM : 1 << 1,
+    MODE_8BIT_BYTE : 1 << 2,
+    MODE_KANJI :     1 << 3
+  };
+
+  //---------------------------------------------------------------------
+  // QRErrorCorrectionLevel
+  //---------------------------------------------------------------------
+
+  var QRErrorCorrectionLevel = {
+    L : 1,
+    M : 0,
+    Q : 3,
+    H : 2
+  };
+
+  //---------------------------------------------------------------------
+  // QRMaskPattern
+  //---------------------------------------------------------------------
+
+  var QRMaskPattern = {
+    PATTERN000 : 0,
+    PATTERN001 : 1,
+    PATTERN010 : 2,
+    PATTERN011 : 3,
+    PATTERN100 : 4,
+    PATTERN101 : 5,
+    PATTERN110 : 6,
+    PATTERN111 : 7
+  };
+
+  //---------------------------------------------------------------------
+  // QRUtil
+  //---------------------------------------------------------------------
+
+  var QRUtil = function() {
+
+    var PATTERN_POSITION_TABLE = [
+      [],
+      [6, 18],
+      [6, 22],
+      [6, 26],
+      [6, 30],
+      [6, 34],
+      [6, 22, 38],
+      [6, 24, 42],
+      [6, 26, 46],
+      [6, 28, 50],
+      [6, 30, 54],
+      [6, 32, 58],
+      [6, 34, 62],
+      [6, 26, 46, 66],
+      [6, 26, 48, 70],
+      [6, 26, 50, 74],
+      [6, 30, 54, 78],
+      [6, 30, 56, 82],
+      [6, 30, 58, 86],
+      [6, 34, 62, 90],
+      [6, 28, 50, 72, 94],
+      [6, 26, 50, 74, 98],
+      [6, 30, 54, 78, 102],
+      [6, 28, 54, 80, 106],
+      [6, 32, 58, 84, 110],
+      [6, 30, 58, 86, 114],
+      [6, 34, 62, 90, 118],
+      [6, 26, 50, 74, 98, 122],
+      [6, 30, 54, 78, 102, 126],
+      [6, 26, 52, 78, 104, 130],
+      [6, 30, 56, 82, 108, 134],
+      [6, 34, 60, 86, 112, 138],
+      [6, 30, 58, 86, 114, 142],
+      [6, 34, 62, 90, 118, 146],
+      [6, 30, 54, 78, 102, 126, 150],
+      [6, 24, 50, 76, 102, 128, 154],
+      [6, 28, 54, 80, 106, 132, 158],
+      [6, 32, 58, 84, 110, 136, 162],
+      [6, 26, 54, 82, 110, 138, 166],
+      [6, 30, 58, 86, 114, 142, 170]
+    ];
+    var G15 = (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0);
+    var G18 = (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0);
+    var G15_MASK = (1 << 14) | (1 << 12) | (1 << 10) | (1 << 4) | (1 << 1);
+
+    var _this = {};
+
+    var getBCHDigit = function(data) {
+      var digit = 0;
+      while (data != 0) {
+        digit += 1;
+        data >>>= 1;
+      }
+      return digit;
+    };
+
+    _this.getBCHTypeInfo = function(data) {
+      var d = data << 10;
+      while (getBCHDigit(d) - getBCHDigit(G15) >= 0) {
+        d ^= (G15 << (getBCHDigit(d) - getBCHDigit(G15) ) );
+      }
+      return ( (data << 10) | d) ^ G15_MASK;
+    };
+
+    _this.getBCHTypeNumber = function(data) {
+      var d = data << 12;
+      while (getBCHDigit(d) - getBCHDigit(G18) >= 0) {
+        d ^= (G18 << (getBCHDigit(d) - getBCHDigit(G18) ) );
+      }
+      return (data << 12) | d;
+    };
+
+    _this.getPatternPosition = function(typeNumber) {
+      return PATTERN_POSITION_TABLE[typeNumber - 1];
+    };
+
+    _this.getMaskFunction = function(maskPattern) {
+
+      switch (maskPattern) {
+
+      case QRMaskPattern.PATTERN000 :
+        return function(i, j) { return (i + j) % 2 == 0; };
+      case QRMaskPattern.PATTERN001 :
+        return function(i, j) { return i % 2 == 0; };
+      case QRMaskPattern.PATTERN010 :
+        return function(i, j) { return j % 3 == 0; };
+      case QRMaskPattern.PATTERN011 :
+        return function(i, j) { return (i + j) % 3 == 0; };
+      case QRMaskPattern.PATTERN100 :
+        return function(i, j) { return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 == 0; };
+      case QRMaskPattern.PATTERN101 :
+        return function(i, j) { return (i * j) % 2 + (i * j) % 3 == 0; };
+      case QRMaskPattern.PATTERN110 :
+        return function(i, j) { return ( (i * j) % 2 + (i * j) % 3) % 2 == 0; };
+      case QRMaskPattern.PATTERN111 :
+        return function(i, j) { return ( (i * j) % 3 + (i + j) % 2) % 2 == 0; };
+
+      default :
+        throw 'bad maskPattern:' + maskPattern;
+      }
+    };
+
+    _this.getErrorCorrectPolynomial = function(errorCorrectLength) {
+      var a = qrPolynomial([1], 0);
+      for (var i = 0; i < errorCorrectLength; i += 1) {
+        a = a.multiply(qrPolynomial([1, QRMath.gexp(i)], 0) );
+      }
+      return a;
+    };
+
+    _this.getLengthInBits = function(mode, type) {
+
+      if (1 <= type && type < 10) {
+
+        // 1 - 9
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 10;
+        case QRMode.MODE_ALPHA_NUM : return 9;
+        case QRMode.MODE_8BIT_BYTE : return 8;
+        case QRMode.MODE_KANJI     : return 8;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else if (type < 27) {
+
+        // 10 - 26
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 12;
+        case QRMode.MODE_ALPHA_NUM : return 11;
+        case QRMode.MODE_8BIT_BYTE : return 16;
+        case QRMode.MODE_KANJI     : return 10;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else if (type < 41) {
+
+        // 27 - 40
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 14;
+        case QRMode.MODE_ALPHA_NUM : return 13;
+        case QRMode.MODE_8BIT_BYTE : return 16;
+        case QRMode.MODE_KANJI     : return 12;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else {
+        throw 'type:' + type;
+      }
+    };
+
+    _this.getLostPoint = function(qrcode) {
+
+      var moduleCount = qrcode.getModuleCount();
+
+      var lostPoint = 0;
+
+      // LEVEL1
+
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount; col += 1) {
+
+          var sameCount = 0;
+          var dark = qrcode.isDark(row, col);
+
+          for (var r = -1; r <= 1; r += 1) {
+
+            if (row + r < 0 || moduleCount <= row + r) {
+              continue;
+            }
+
+            for (var c = -1; c <= 1; c += 1) {
+
+              if (col + c < 0 || moduleCount <= col + c) {
+                continue;
+              }
+
+              if (r == 0 && c == 0) {
+                continue;
+              }
+
+              if (dark == qrcode.isDark(row + r, col + c) ) {
+                sameCount += 1;
+              }
+            }
+          }
+
+          if (sameCount > 5) {
+            lostPoint += (3 + sameCount - 5);
+          }
+        }
+      };
+
+      // LEVEL2
+
+      for (var row = 0; row < moduleCount - 1; row += 1) {
+        for (var col = 0; col < moduleCount - 1; col += 1) {
+          var count = 0;
+          if (qrcode.isDark(row, col) ) count += 1;
+          if (qrcode.isDark(row + 1, col) ) count += 1;
+          if (qrcode.isDark(row, col + 1) ) count += 1;
+          if (qrcode.isDark(row + 1, col + 1) ) count += 1;
+          if (count == 0 || count == 4) {
+            lostPoint += 3;
+          }
+        }
+      }
+
+      // LEVEL3
+
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount - 6; col += 1) {
+          if (qrcode.isDark(row, col)
+              && !qrcode.isDark(row, col + 1)
+              &&  qrcode.isDark(row, col + 2)
+              &&  qrcode.isDark(row, col + 3)
+              &&  qrcode.isDark(row, col + 4)
+              && !qrcode.isDark(row, col + 5)
+              &&  qrcode.isDark(row, col + 6) ) {
+            lostPoint += 40;
+          }
+        }
+      }
+
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount - 6; row += 1) {
+          if (qrcode.isDark(row, col)
+              && !qrcode.isDark(row + 1, col)
+              &&  qrcode.isDark(row + 2, col)
+              &&  qrcode.isDark(row + 3, col)
+              &&  qrcode.isDark(row + 4, col)
+              && !qrcode.isDark(row + 5, col)
+              &&  qrcode.isDark(row + 6, col) ) {
+            lostPoint += 40;
+          }
+        }
+      }
+
+      // LEVEL4
+
+      var darkCount = 0;
+
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount; row += 1) {
+          if (qrcode.isDark(row, col) ) {
+            darkCount += 1;
+          }
+        }
+      }
+
+      var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+      lostPoint += ratio * 10;
+
+      return lostPoint;
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // QRMath
+  //---------------------------------------------------------------------
+
+  var QRMath = function() {
+
+    var EXP_TABLE = new Array(256);
+    var LOG_TABLE = new Array(256);
+
+    // initialize tables
+    for (var i = 0; i < 8; i += 1) {
+      EXP_TABLE[i] = 1 << i;
+    }
+    for (var i = 8; i < 256; i += 1) {
+      EXP_TABLE[i] = EXP_TABLE[i - 4]
+        ^ EXP_TABLE[i - 5]
+        ^ EXP_TABLE[i - 6]
+        ^ EXP_TABLE[i - 8];
+    }
+    for (var i = 0; i < 255; i += 1) {
+      LOG_TABLE[EXP_TABLE[i] ] = i;
+    }
+
+    var _this = {};
+
+    _this.glog = function(n) {
+
+      if (n < 1) {
+        throw 'glog(' + n + ')';
+      }
+
+      return LOG_TABLE[n];
+    };
+
+    _this.gexp = function(n) {
+
+      while (n < 0) {
+        n += 255;
+      }
+
+      while (n >= 256) {
+        n -= 255;
+      }
+
+      return EXP_TABLE[n];
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // qrPolynomial
+  //---------------------------------------------------------------------
+
+  function qrPolynomial(num, shift) {
+
+    if (typeof num.length == 'undefined') {
+      throw num.length + '/' + shift;
+    }
+
+    var _num = function() {
+      var offset = 0;
+      while (offset < num.length && num[offset] == 0) {
+        offset += 1;
+      }
+      var _num = new Array(num.length - offset + shift);
+      for (var i = 0; i < num.length - offset; i += 1) {
+        _num[i] = num[i + offset];
+      }
+      return _num;
+    }();
+
+    var _this = {};
+
+    _this.getAt = function(index) {
+      return _num[index];
+    };
+
+    _this.getLength = function() {
+      return _num.length;
+    };
+
+    _this.multiply = function(e) {
+
+      var num = new Array(_this.getLength() + e.getLength() - 1);
+
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        for (var j = 0; j < e.getLength(); j += 1) {
+          num[i + j] ^= QRMath.gexp(QRMath.glog(_this.getAt(i) ) + QRMath.glog(e.getAt(j) ) );
+        }
+      }
+
+      return qrPolynomial(num, 0);
+    };
+
+    _this.mod = function(e) {
+
+      if (_this.getLength() - e.getLength() < 0) {
+        return _this;
+      }
+
+      var ratio = QRMath.glog(_this.getAt(0) ) - QRMath.glog(e.getAt(0) );
+
+      var num = new Array(_this.getLength() );
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        num[i] = _this.getAt(i);
+      }
+
+      for (var i = 0; i < e.getLength(); i += 1) {
+        num[i] ^= QRMath.gexp(QRMath.glog(e.getAt(i) ) + ratio);
+      }
+
+      // recursive call
+      return qrPolynomial(num, 0).mod(e);
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // QRRSBlock
+  //---------------------------------------------------------------------
+
+  var QRRSBlock = function() {
+
+    var RS_BLOCK_TABLE = [
+
+      // L
+      // M
+      // Q
+      // H
+
+      // 1
+      [1, 26, 19],
+      [1, 26, 16],
+      [1, 26, 13],
+      [1, 26, 9],
+
+      // 2
+      [1, 44, 34],
+      [1, 44, 28],
+      [1, 44, 22],
+      [1, 44, 16],
+
+      // 3
+      [1, 70, 55],
+      [1, 70, 44],
+      [2, 35, 17],
+      [2, 35, 13],
+
+      // 4
+      [1, 100, 80],
+      [2, 50, 32],
+      [2, 50, 24],
+      [4, 25, 9],
+
+      // 5
+      [1, 134, 108],
+      [2, 67, 43],
+      [2, 33, 15, 2, 34, 16],
+      [2, 33, 11, 2, 34, 12],
+
+      // 6
+      [2, 86, 68],
+      [4, 43, 27],
+      [4, 43, 19],
+      [4, 43, 15],
+
+      // 7
+      [2, 98, 78],
+      [4, 49, 31],
+      [2, 32, 14, 4, 33, 15],
+      [4, 39, 13, 1, 40, 14],
+
+      // 8
+      [2, 121, 97],
+      [2, 60, 38, 2, 61, 39],
+      [4, 40, 18, 2, 41, 19],
+      [4, 40, 14, 2, 41, 15],
+
+      // 9
+      [2, 146, 116],
+      [3, 58, 36, 2, 59, 37],
+      [4, 36, 16, 4, 37, 17],
+      [4, 36, 12, 4, 37, 13],
+
+      // 10
+      [2, 86, 68, 2, 87, 69],
+      [4, 69, 43, 1, 70, 44],
+      [6, 43, 19, 2, 44, 20],
+      [6, 43, 15, 2, 44, 16],
+
+      // 11
+      [4, 101, 81],
+      [1, 80, 50, 4, 81, 51],
+      [4, 50, 22, 4, 51, 23],
+      [3, 36, 12, 8, 37, 13],
+
+      // 12
+      [2, 116, 92, 2, 117, 93],
+      [6, 58, 36, 2, 59, 37],
+      [4, 46, 20, 6, 47, 21],
+      [7, 42, 14, 4, 43, 15],
+
+      // 13
+      [4, 133, 107],
+      [8, 59, 37, 1, 60, 38],
+      [8, 44, 20, 4, 45, 21],
+      [12, 33, 11, 4, 34, 12],
+
+      // 14
+      [3, 145, 115, 1, 146, 116],
+      [4, 64, 40, 5, 65, 41],
+      [11, 36, 16, 5, 37, 17],
+      [11, 36, 12, 5, 37, 13],
+
+      // 15
+      [5, 109, 87, 1, 110, 88],
+      [5, 65, 41, 5, 66, 42],
+      [5, 54, 24, 7, 55, 25],
+      [11, 36, 12, 7, 37, 13],
+
+      // 16
+      [5, 122, 98, 1, 123, 99],
+      [7, 73, 45, 3, 74, 46],
+      [15, 43, 19, 2, 44, 20],
+      [3, 45, 15, 13, 46, 16],
+
+      // 17
+      [1, 135, 107, 5, 136, 108],
+      [10, 74, 46, 1, 75, 47],
+      [1, 50, 22, 15, 51, 23],
+      [2, 42, 14, 17, 43, 15],
+
+      // 18
+      [5, 150, 120, 1, 151, 121],
+      [9, 69, 43, 4, 70, 44],
+      [17, 50, 22, 1, 51, 23],
+      [2, 42, 14, 19, 43, 15],
+
+      // 19
+      [3, 141, 113, 4, 142, 114],
+      [3, 70, 44, 11, 71, 45],
+      [17, 47, 21, 4, 48, 22],
+      [9, 39, 13, 16, 40, 14],
+
+      // 20
+      [3, 135, 107, 5, 136, 108],
+      [3, 67, 41, 13, 68, 42],
+      [15, 54, 24, 5, 55, 25],
+      [15, 43, 15, 10, 44, 16],
+
+      // 21
+      [4, 144, 116, 4, 145, 117],
+      [17, 68, 42],
+      [17, 50, 22, 6, 51, 23],
+      [19, 46, 16, 6, 47, 17],
+
+      // 22
+      [2, 139, 111, 7, 140, 112],
+      [17, 74, 46],
+      [7, 54, 24, 16, 55, 25],
+      [34, 37, 13],
+
+      // 23
+      [4, 151, 121, 5, 152, 122],
+      [4, 75, 47, 14, 76, 48],
+      [11, 54, 24, 14, 55, 25],
+      [16, 45, 15, 14, 46, 16],
+
+      // 24
+      [6, 147, 117, 4, 148, 118],
+      [6, 73, 45, 14, 74, 46],
+      [11, 54, 24, 16, 55, 25],
+      [30, 46, 16, 2, 47, 17],
+
+      // 25
+      [8, 132, 106, 4, 133, 107],
+      [8, 75, 47, 13, 76, 48],
+      [7, 54, 24, 22, 55, 25],
+      [22, 45, 15, 13, 46, 16],
+
+      // 26
+      [10, 142, 114, 2, 143, 115],
+      [19, 74, 46, 4, 75, 47],
+      [28, 50, 22, 6, 51, 23],
+      [33, 46, 16, 4, 47, 17],
+
+      // 27
+      [8, 152, 122, 4, 153, 123],
+      [22, 73, 45, 3, 74, 46],
+      [8, 53, 23, 26, 54, 24],
+      [12, 45, 15, 28, 46, 16],
+
+      // 28
+      [3, 147, 117, 10, 148, 118],
+      [3, 73, 45, 23, 74, 46],
+      [4, 54, 24, 31, 55, 25],
+      [11, 45, 15, 31, 46, 16],
+
+      // 29
+      [7, 146, 116, 7, 147, 117],
+      [21, 73, 45, 7, 74, 46],
+      [1, 53, 23, 37, 54, 24],
+      [19, 45, 15, 26, 46, 16],
+
+      // 30
+      [5, 145, 115, 10, 146, 116],
+      [19, 75, 47, 10, 76, 48],
+      [15, 54, 24, 25, 55, 25],
+      [23, 45, 15, 25, 46, 16],
+
+      // 31
+      [13, 145, 115, 3, 146, 116],
+      [2, 74, 46, 29, 75, 47],
+      [42, 54, 24, 1, 55, 25],
+      [23, 45, 15, 28, 46, 16],
+
+      // 32
+      [17, 145, 115],
+      [10, 74, 46, 23, 75, 47],
+      [10, 54, 24, 35, 55, 25],
+      [19, 45, 15, 35, 46, 16],
+
+      // 33
+      [17, 145, 115, 1, 146, 116],
+      [14, 74, 46, 21, 75, 47],
+      [29, 54, 24, 19, 55, 25],
+      [11, 45, 15, 46, 46, 16],
+
+      // 34
+      [13, 145, 115, 6, 146, 116],
+      [14, 74, 46, 23, 75, 47],
+      [44, 54, 24, 7, 55, 25],
+      [59, 46, 16, 1, 47, 17],
+
+      // 35
+      [12, 151, 121, 7, 152, 122],
+      [12, 75, 47, 26, 76, 48],
+      [39, 54, 24, 14, 55, 25],
+      [22, 45, 15, 41, 46, 16],
+
+      // 36
+      [6, 151, 121, 14, 152, 122],
+      [6, 75, 47, 34, 76, 48],
+      [46, 54, 24, 10, 55, 25],
+      [2, 45, 15, 64, 46, 16],
+
+      // 37
+      [17, 152, 122, 4, 153, 123],
+      [29, 74, 46, 14, 75, 47],
+      [49, 54, 24, 10, 55, 25],
+      [24, 45, 15, 46, 46, 16],
+
+      // 38
+      [4, 152, 122, 18, 153, 123],
+      [13, 74, 46, 32, 75, 47],
+      [48, 54, 24, 14, 55, 25],
+      [42, 45, 15, 32, 46, 16],
+
+      // 39
+      [20, 147, 117, 4, 148, 118],
+      [40, 75, 47, 7, 76, 48],
+      [43, 54, 24, 22, 55, 25],
+      [10, 45, 15, 67, 46, 16],
+
+      // 40
+      [19, 148, 118, 6, 149, 119],
+      [18, 75, 47, 31, 76, 48],
+      [34, 54, 24, 34, 55, 25],
+      [20, 45, 15, 61, 46, 16]
+    ];
+
+    var qrRSBlock = function(totalCount, dataCount) {
+      var _this = {};
+      _this.totalCount = totalCount;
+      _this.dataCount = dataCount;
+      return _this;
+    };
+
+    var _this = {};
+
+    var getRsBlockTable = function(typeNumber, errorCorrectionLevel) {
+
+      switch(errorCorrectionLevel) {
+      case QRErrorCorrectionLevel.L :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+      case QRErrorCorrectionLevel.M :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+      case QRErrorCorrectionLevel.Q :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+      case QRErrorCorrectionLevel.H :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+      default :
+        return undefined;
+      }
+    };
+
+    _this.getRSBlocks = function(typeNumber, errorCorrectionLevel) {
+
+      var rsBlock = getRsBlockTable(typeNumber, errorCorrectionLevel);
+
+      if (typeof rsBlock == 'undefined') {
+        throw 'bad rs block @ typeNumber:' + typeNumber +
+            '/errorCorrectionLevel:' + errorCorrectionLevel;
+      }
+
+      var length = rsBlock.length / 3;
+
+      var list = [];
+
+      for (var i = 0; i < length; i += 1) {
+
+        var count = rsBlock[i * 3 + 0];
+        var totalCount = rsBlock[i * 3 + 1];
+        var dataCount = rsBlock[i * 3 + 2];
+
+        for (var j = 0; j < count; j += 1) {
+          list.push(qrRSBlock(totalCount, dataCount) );
+        }
+      }
+
+      return list;
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // qrBitBuffer
+  //---------------------------------------------------------------------
+
+  var qrBitBuffer = function() {
+
+    var _buffer = [];
+    var _length = 0;
+
+    var _this = {};
+
+    _this.getBuffer = function() {
+      return _buffer;
+    };
+
+    _this.getAt = function(index) {
+      var bufIndex = Math.floor(index / 8);
+      return ( (_buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+    };
+
+    _this.put = function(num, length) {
+      for (var i = 0; i < length; i += 1) {
+        _this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+      }
+    };
+
+    _this.getLengthInBits = function() {
+      return _length;
+    };
+
+    _this.putBit = function(bit) {
+
+      var bufIndex = Math.floor(_length / 8);
+      if (_buffer.length <= bufIndex) {
+        _buffer.push(0);
+      }
+
+      if (bit) {
+        _buffer[bufIndex] |= (0x80 >>> (_length % 8) );
+      }
+
+      _length += 1;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrNumber
+  //---------------------------------------------------------------------
+
+  var qrNumber = function(data) {
+
+    var _mode = QRMode.MODE_NUMBER;
+    var _data = data;
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _data.length;
+    };
+
+    _this.write = function(buffer) {
+
+      var data = _data;
+
+      var i = 0;
+
+      while (i + 2 < data.length) {
+        buffer.put(strToNum(data.substring(i, i + 3) ), 10);
+        i += 3;
+      }
+
+      if (i < data.length) {
+        if (data.length - i == 1) {
+          buffer.put(strToNum(data.substring(i, i + 1) ), 4);
+        } else if (data.length - i == 2) {
+          buffer.put(strToNum(data.substring(i, i + 2) ), 7);
+        }
+      }
+    };
+
+    var strToNum = function(s) {
+      var num = 0;
+      for (var i = 0; i < s.length; i += 1) {
+        num = num * 10 + chatToNum(s.charAt(i) );
+      }
+      return num;
+    };
+
+    var chatToNum = function(c) {
+      if ('0' <= c && c <= '9') {
+        return c.charCodeAt(0) - '0'.charCodeAt(0);
+      }
+      throw 'illegal char :' + c;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrAlphaNum
+  //---------------------------------------------------------------------
+
+  var qrAlphaNum = function(data) {
+
+    var _mode = QRMode.MODE_ALPHA_NUM;
+    var _data = data;
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _data.length;
+    };
+
+    _this.write = function(buffer) {
+
+      var s = _data;
+
+      var i = 0;
+
+      while (i + 1 < s.length) {
+        buffer.put(
+          getCode(s.charAt(i) ) * 45 +
+          getCode(s.charAt(i + 1) ), 11);
+        i += 2;
+      }
+
+      if (i < s.length) {
+        buffer.put(getCode(s.charAt(i) ), 6);
+      }
+    };
+
+    var getCode = function(c) {
+
+      if ('0' <= c && c <= '9') {
+        return c.charCodeAt(0) - '0'.charCodeAt(0);
+      } else if ('A' <= c && c <= 'Z') {
+        return c.charCodeAt(0) - 'A'.charCodeAt(0) + 10;
+      } else {
+        switch (c) {
+        case ' ' : return 36;
+        case '$' : return 37;
+        case '%' : return 38;
+        case '*' : return 39;
+        case '+' : return 40;
+        case '-' : return 41;
+        case '.' : return 42;
+        case '/' : return 43;
+        case ':' : return 44;
+        default :
+          throw 'illegal char :' + c;
+        }
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qr8BitByte
+  //---------------------------------------------------------------------
+
+  var qr8BitByte = function(data) {
+
+    var _mode = QRMode.MODE_8BIT_BYTE;
+    var _data = data;
+    var _bytes = qrcode.stringToBytes(data);
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _bytes.length;
+    };
+
+    _this.write = function(buffer) {
+      for (var i = 0; i < _bytes.length; i += 1) {
+        buffer.put(_bytes[i], 8);
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrKanji
+  //---------------------------------------------------------------------
+
+  var qrKanji = function(data) {
+
+    var _mode = QRMode.MODE_KANJI;
+    var _data = data;
+
+    var stringToBytes = qrcode.stringToBytesFuncs['SJIS'];
+    if (!stringToBytes) {
+      throw 'sjis not supported.';
+    }
+    !function(c, code) {
+      // self test for sjis support.
+      var test = stringToBytes(c);
+      if (test.length != 2 || ( (test[0] << 8) | test[1]) != code) {
+        throw 'sjis not supported.';
+      }
+    }('\u53cb', 0x9746);
+
+    var _bytes = stringToBytes(data);
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return ~~(_bytes.length / 2);
+    };
+
+    _this.write = function(buffer) {
+
+      var data = _bytes;
+
+      var i = 0;
+
+      while (i + 1 < data.length) {
+
+        var c = ( (0xff & data[i]) << 8) | (0xff & data[i + 1]);
+
+        if (0x8140 <= c && c <= 0x9FFC) {
+          c -= 0x8140;
+        } else if (0xE040 <= c && c <= 0xEBBF) {
+          c -= 0xC140;
+        } else {
+          throw 'illegal char at ' + (i + 1) + '/' + c;
+        }
+
+        c = ( (c >>> 8) & 0xff) * 0xC0 + (c & 0xff);
+
+        buffer.put(c, 13);
+
+        i += 2;
+      }
+
+      if (i < data.length) {
+        throw 'illegal char at ' + (i + 1);
+      }
+    };
+
+    return _this;
+  };
+
+  //=====================================================================
+  // GIF Support etc.
+  //
+
+  //---------------------------------------------------------------------
+  // byteArrayOutputStream
+  //---------------------------------------------------------------------
+
+  var byteArrayOutputStream = function() {
+
+    var _bytes = [];
+
+    var _this = {};
+
+    _this.writeByte = function(b) {
+      _bytes.push(b & 0xff);
+    };
+
+    _this.writeShort = function(i) {
+      _this.writeByte(i);
+      _this.writeByte(i >>> 8);
+    };
+
+    _this.writeBytes = function(b, off, len) {
+      off = off || 0;
+      len = len || b.length;
+      for (var i = 0; i < len; i += 1) {
+        _this.writeByte(b[i + off]);
+      }
+    };
+
+    _this.writeString = function(s) {
+      for (var i = 0; i < s.length; i += 1) {
+        _this.writeByte(s.charCodeAt(i) );
+      }
+    };
+
+    _this.toByteArray = function() {
+      return _bytes;
+    };
+
+    _this.toString = function() {
+      var s = '';
+      s += '[';
+      for (var i = 0; i < _bytes.length; i += 1) {
+        if (i > 0) {
+          s += ',';
+        }
+        s += _bytes[i];
+      }
+      s += ']';
+      return s;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // base64EncodeOutputStream
+  //---------------------------------------------------------------------
+
+  var base64EncodeOutputStream = function() {
+
+    var _buffer = 0;
+    var _buflen = 0;
+    var _length = 0;
+    var _base64 = '';
+
+    var _this = {};
+
+    var writeEncoded = function(b) {
+      _base64 += String.fromCharCode(encode(b & 0x3f) );
+    };
+
+    var encode = function(n) {
+      if (n < 0) {
+        // error.
+      } else if (n < 26) {
+        return 0x41 + n;
+      } else if (n < 52) {
+        return 0x61 + (n - 26);
+      } else if (n < 62) {
+        return 0x30 + (n - 52);
+      } else if (n == 62) {
+        return 0x2b;
+      } else if (n == 63) {
+        return 0x2f;
+      }
+      throw 'n:' + n;
+    };
+
+    _this.writeByte = function(n) {
+
+      _buffer = (_buffer << 8) | (n & 0xff);
+      _buflen += 8;
+      _length += 1;
+
+      while (_buflen >= 6) {
+        writeEncoded(_buffer >>> (_buflen - 6) );
+        _buflen -= 6;
+      }
+    };
+
+    _this.flush = function() {
+
+      if (_buflen > 0) {
+        writeEncoded(_buffer << (6 - _buflen) );
+        _buffer = 0;
+        _buflen = 0;
+      }
+
+      if (_length % 3 != 0) {
+        // padding
+        var padlen = 3 - _length % 3;
+        for (var i = 0; i < padlen; i += 1) {
+          _base64 += '=';
+        }
+      }
+    };
+
+    _this.toString = function() {
+      return _base64;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // base64DecodeInputStream
+  //---------------------------------------------------------------------
+
+  var base64DecodeInputStream = function(str) {
+
+    var _str = str;
+    var _pos = 0;
+    var _buffer = 0;
+    var _buflen = 0;
+
+    var _this = {};
+
+    _this.read = function() {
+
+      while (_buflen < 8) {
+
+        if (_pos >= _str.length) {
+          if (_buflen == 0) {
+            return -1;
+          }
+          throw 'unexpected end of file./' + _buflen;
+        }
+
+        var c = _str.charAt(_pos);
+        _pos += 1;
+
+        if (c == '=') {
+          _buflen = 0;
+          return -1;
+        } else if (c.match(/^\s$/) ) {
+          // ignore if whitespace.
+          continue;
+        }
+
+        _buffer = (_buffer << 6) | decode(c.charCodeAt(0) );
+        _buflen += 6;
+      }
+
+      var n = (_buffer >>> (_buflen - 8) ) & 0xff;
+      _buflen -= 8;
+      return n;
+    };
+
+    var decode = function(c) {
+      if (0x41 <= c && c <= 0x5a) {
+        return c - 0x41;
+      } else if (0x61 <= c && c <= 0x7a) {
+        return c - 0x61 + 26;
+      } else if (0x30 <= c && c <= 0x39) {
+        return c - 0x30 + 52;
+      } else if (c == 0x2b) {
+        return 62;
+      } else if (c == 0x2f) {
+        return 63;
+      } else {
+        throw 'c:' + c;
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // gifImage (B/W)
+  //---------------------------------------------------------------------
+
+  var gifImage = function(width, height) {
+
+    var _width = width;
+    var _height = height;
+    var _data = new Array(width * height);
+
+    var _this = {};
+
+    _this.setPixel = function(x, y, pixel) {
+      _data[y * _width + x] = pixel;
+    };
+
+    _this.write = function(out) {
+
+      //---------------------------------
+      // GIF Signature
+
+      out.writeString('GIF87a');
+
+      //---------------------------------
+      // Screen Descriptor
+
+      out.writeShort(_width);
+      out.writeShort(_height);
+
+      out.writeByte(0x80); // 2bit
+      out.writeByte(0);
+      out.writeByte(0);
+
+      //---------------------------------
+      // Global Color Map
+
+      // black
+      out.writeByte(0x00);
+      out.writeByte(0x00);
+      out.writeByte(0x00);
+
+      // white
+      out.writeByte(0xff);
+      out.writeByte(0xff);
+      out.writeByte(0xff);
+
+      //---------------------------------
+      // Image Descriptor
+
+      out.writeString(',');
+      out.writeShort(0);
+      out.writeShort(0);
+      out.writeShort(_width);
+      out.writeShort(_height);
+      out.writeByte(0);
+
+      //---------------------------------
+      // Local Color Map
+
+      //---------------------------------
+      // Raster Data
+
+      var lzwMinCodeSize = 2;
+      var raster = getLZWRaster(lzwMinCodeSize);
+
+      out.writeByte(lzwMinCodeSize);
+
+      var offset = 0;
+
+      while (raster.length - offset > 255) {
+        out.writeByte(255);
+        out.writeBytes(raster, offset, 255);
+        offset += 255;
+      }
+
+      out.writeByte(raster.length - offset);
+      out.writeBytes(raster, offset, raster.length - offset);
+      out.writeByte(0x00);
+
+      //---------------------------------
+      // GIF Terminator
+      out.writeString(';');
+    };
+
+    var bitOutputStream = function(out) {
+
+      var _out = out;
+      var _bitLength = 0;
+      var _bitBuffer = 0;
+
+      var _this = {};
+
+      _this.write = function(data, length) {
+
+        if ( (data >>> length) != 0) {
+          throw 'length over';
+        }
+
+        while (_bitLength + length >= 8) {
+          _out.writeByte(0xff & ( (data << _bitLength) | _bitBuffer) );
+          length -= (8 - _bitLength);
+          data >>>= (8 - _bitLength);
+          _bitBuffer = 0;
+          _bitLength = 0;
+        }
+
+        _bitBuffer = (data << _bitLength) | _bitBuffer;
+        _bitLength = _bitLength + length;
+      };
+
+      _this.flush = function() {
+        if (_bitLength > 0) {
+          _out.writeByte(_bitBuffer);
+        }
+      };
+
+      return _this;
+    };
+
+    var getLZWRaster = function(lzwMinCodeSize) {
+
+      var clearCode = 1 << lzwMinCodeSize;
+      var endCode = (1 << lzwMinCodeSize) + 1;
+      var bitLength = lzwMinCodeSize + 1;
+
+      // Setup LZWTable
+      var table = lzwTable();
+
+      for (var i = 0; i < clearCode; i += 1) {
+        table.add(String.fromCharCode(i) );
+      }
+      table.add(String.fromCharCode(clearCode) );
+      table.add(String.fromCharCode(endCode) );
+
+      var byteOut = byteArrayOutputStream();
+      var bitOut = bitOutputStream(byteOut);
+
+      // clear code
+      bitOut.write(clearCode, bitLength);
+
+      var dataIndex = 0;
+
+      var s = String.fromCharCode(_data[dataIndex]);
+      dataIndex += 1;
+
+      while (dataIndex < _data.length) {
+
+        var c = String.fromCharCode(_data[dataIndex]);
+        dataIndex += 1;
+
+        if (table.contains(s + c) ) {
+
+          s = s + c;
+
+        } else {
+
+          bitOut.write(table.indexOf(s), bitLength);
+
+          if (table.size() < 0xfff) {
+
+            if (table.size() == (1 << bitLength) ) {
+              bitLength += 1;
+            }
+
+            table.add(s + c);
+          }
+
+          s = c;
+        }
+      }
+
+      bitOut.write(table.indexOf(s), bitLength);
+
+      // end code
+      bitOut.write(endCode, bitLength);
+
+      bitOut.flush();
+
+      return byteOut.toByteArray();
+    };
+
+    var lzwTable = function() {
+
+      var _map = {};
+      var _size = 0;
+
+      var _this = {};
+
+      _this.add = function(key) {
+        if (_this.contains(key) ) {
+          throw 'dup key:' + key;
+        }
+        _map[key] = _size;
+        _size += 1;
+      };
+
+      _this.size = function() {
+        return _size;
+      };
+
+      _this.indexOf = function(key) {
+        return _map[key];
+      };
+
+      _this.contains = function(key) {
+        return typeof _map[key] != 'undefined';
+      };
+
+      return _this;
+    };
+
+    return _this;
+  };
+
+  var createDataURL = function(width, height, getPixel) {
+    var gif = gifImage(width, height);
+    for (var y = 0; y < height; y += 1) {
+      for (var x = 0; x < width; x += 1) {
+        gif.setPixel(x, y, getPixel(x, y) );
+      }
+    }
+
+    var b = byteArrayOutputStream();
+    gif.write(b);
+
+    var base64 = base64EncodeOutputStream();
+    var bytes = b.toByteArray();
+    for (var i = 0; i < bytes.length; i += 1) {
+      base64.writeByte(bytes[i]);
+    }
+    base64.flush();
+
+    return 'data:image/gif;base64,' + base64;
+  };
+
+  //---------------------------------------------------------------------
+  // returns qrcode function.
+
+  return qrcode;
+}();
+
+// multibyte support
+!function() {
+
+  qrcode.stringToBytesFuncs['UTF-8'] = function(s) {
+    // http://stackoverflow.com/questions/18729405/how-to-convert-utf8-string-to-byte-array
+    function toUTF8Array(str) {
+      var utf8 = [];
+      for (var i=0; i < str.length; i++) {
+        var charcode = str.charCodeAt(i);
+        if (charcode < 0x80) utf8.push(charcode);
+        else if (charcode < 0x800) {
+          utf8.push(0xc0 | (charcode >> 6),
+              0x80 | (charcode & 0x3f));
+        }
+        else if (charcode < 0xd800 || charcode >= 0xe000) {
+          utf8.push(0xe0 | (charcode >> 12),
+              0x80 | ((charcode>>6) & 0x3f),
+              0x80 | (charcode & 0x3f));
+        }
+        // surrogate pair
+        else {
+          i++;
+          // UTF-16 encodes 0x10000-0x10FFFF by
+          // subtracting 0x10000 and splitting the
+          // 20 bits of 0x0-0xFFFFF into two halves
+          charcode = 0x10000 + (((charcode & 0x3ff)<<10)
+            | (str.charCodeAt(i) & 0x3ff));
+          utf8.push(0xf0 | (charcode >>18),
+              0x80 | ((charcode>>12) & 0x3f),
+              0x80 | ((charcode>>6) & 0x3f),
+              0x80 | (charcode & 0x3f));
+        }
+      }
+      return utf8;
+    }
+    return toUTF8Array(s);
+  };
+
+}();
+
+(function (factory) {
+  if (typeof define === 'function' && define.amd) {
+      define([], factory);
+  } else if (typeof exports === 'object') {
+      module.exports = factory();
+  }
+}(function () {
+    return qrcode;
+}));
+
+</script>
+<script>
+// ===== Главный модуль: управление окнами приложения =====
+const $ = id => document.getElementById(id);
+
+// Защита от HTML-разметки во введённом тексте
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c =>
+  ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+const RIDE_STATUS = {
+  open:   { text: "Работает",            cls: "st-open" },
+  wait:   { text: "Ожидает осмотра",     cls: "st-wait" },
+  pause:  { text: "Технический перерыв", cls: "st-pause" },
+  broken: { text: "Неисправен",          cls: "st-broken" }
+};
+const TICKET_STATUS = {
+  active:    { text: "Активен",     cls: "st-active" },
+  used:      { text: "Использован", cls: "st-used" },
+  cancelled: { text: "Возвращён",   cls: "st-cancelled" }
+};
+const TITLES = {
+  home: PARK.name, rides: "Аттракционы", session: "Выбор сеанса", form: "Оформление", done: "Ваш билет",
+  my: "Мои билеты", login: "Вход", operator: "Пульт оператора", inspection: "Ежедневный осмотр", manager: "Сводка по парку"
+};
+const WEEK = ["вс", "пн", "вт", "ср", "чт", "пт", "сб"];
+const MONTHS = ["янв", "фев", "мар", "апр", "мая", "июн", "июл", "авг", "сен", "окт", "ноя", "дек"];
+
+const app = {
+  current: "home",
+  history: [],
+  order: {},          // текущая покупка: аттракцион, день, сеанс, количество
+  group: "all",       // выбранная группа аттракционов в каталоге
+  rideStates: {},     // состояния аттракционов из базы
+  insItems: {},       // ответы в чек-листе осмотра
+  mgrDate: null,
+
+  async init() {
+    const res = await createStore();
+    this.store = res.store;
+    this.online = res.online;
+    this.schedule = new Schedule(PARK, this.store);
+    $("mode").textContent = res.online ? "онлайн" : "демо";
+    $("mode").className = "mode " + (res.online ? "on" : "off");
+
+    document.querySelectorAll(".park-name").forEach(e => e.textContent = PARK.fullName);
+    $("parkSlogan").textContent = PARK.slogan;
+    $("parkAddress").textContent = PARK.address + " · " + PARK.phone;
+    $("parkHours").textContent = "Ежедневно с " + PARK.openHour + ":00 до " + PARK.closeHour + ":00";
+    $("loginEmployee").innerHTML = EMPLOYEES.map(e => `<option value="${e.id}">${e.name} — ${
+      e.role === "manager" ? "начальник службы эксплуатации" : "оператор: " + findRide(e.rideId).shortName}</option>`).join("");
+    if (!res.online) $("btnReset").classList.remove("hidden");
+
+    document.querySelectorAll("[data-go]").forEach(b => b.addEventListener("click", () => this.go(b.dataset.go)));
+    document.querySelectorAll("[data-logout]").forEach(b => b.addEventListener("click", () => this.logout()));
+    $("btnBack").addEventListener("click", () => this.back());
+    $("qtyMinus").addEventListener("click", () => this.changeQty(-1));
+    $("qtyPlus").addEventListener("click", () => this.changeQty(1));
+    $("btnToForm").addEventListener("click", () => this.showForm());
+    $("ticketForm").addEventListener("submit", e => { e.preventDefault(); this.buy(); });
+    $("ticketForm").addEventListener("input", () => { $("formError").textContent = ""; });
+    $("btnFind").addEventListener("click", () => this.findMy());
+    $("btnLogin").addEventListener("click", () => this.login());
+    $("pin").addEventListener("keydown", e => { if (e.key === "Enter") this.login(); });
+    $("btnCheck").addEventListener("click", () => this.checkTicket());
+    $("ticketCode").addEventListener("keydown", e => { if (e.key === "Enter") this.checkTicket(); });
+    $("btnSaveIns").addEventListener("click", () => this.saveInspection());
+    $("modalClose").addEventListener("click", () => this.closeModal());
+    $("btnReset").addEventListener("click", () =>
+      this.ask("Удалить все записи на этом устройстве и заново создать демо-данные?", "Сбросить", () => {
+        this.store.reset();
+        location.reload();
+      }));
+
+    const saved = LS.getItem("virazh_phone");
+    if (saved) $("myPhone").value = this.formatPhone(saved);
+
+    this.renderGroups();
+    await this.renderHome();
+  },
+
+  // ---------- Переходы между окнами ----------
+  go(name, reset) {
+    const staff = this.staff();
+    if (name === "login" && staff) name = staff.role === "manager" ? "manager" : "operator";
+    if (reset || name === "home") this.history = [];
+    else if (this.current !== name) this.history.push(this.current);
+    document.querySelectorAll(".screen").forEach(s => s.classList.add("hidden"));
+    $("screen-" + name).classList.remove("hidden");
+    $("title").textContent = TITLES[name];
+    $("btnBack").classList.toggle("hidden", name === "home");
+    this.current = name;
+    window.scrollTo(0, 0);
+    if (name === "home") this.renderHome();
+    if (name === "rides") this.renderRides();
+    if (name === "session") this.renderSession();
+    if (name === "operator") this.renderOperator();
+    if (name === "inspection") this.renderInspection();
+    if (name === "manager") this.renderManager();
+  },
+  back() {
+    const prev = this.history.pop() || "home";
+    const rest = this.history;
+    this.go(prev, true);
+    this.history = prev === "home" ? [] : rest;
+  },
+
+  toast(text) {
+    const t = $("toast");
+    t.textContent = text;
+    t.classList.remove("hidden");
+    clearTimeout(this._t);
+    this._t = setTimeout(() => t.classList.add("hidden"), 2800);
+  },
+  openModal(html) { $("modalBody").innerHTML = html; $("modal").classList.remove("hidden"); },
+  closeModal() { $("modal").classList.add("hidden"); },
+  // Окно подтверждения действия (вместо системного confirm)
+  ask(text, okText, onOk) {
+    this.openModal(`<h3>Подтвердите действие</h3><p>${esc(text)}</p>
+      <button class="btn small bad" id="btnAskOk">${esc(okText)}</button>`);
+    $("btnAskOk").addEventListener("click", () => { this.closeModal(); onOk(); });
+  },
+
+  // ---------- Вспомогательные функции ----------
+  dateText(key) {
+    const [y, m, d] = key.split("-").map(Number);
+    const dt = new Date(y, m - 1, d);
+    return d + " " + MONTHS[m - 1] + " (" + WEEK[dt.getDay()] + ")";
+  },
+  cleanPhone(p) {
+    let digits = p.replace(/\D/g, "");
+    if (digits.length === 11 && digits[0] === "8") digits = "7" + digits.slice(1);
+    if (digits.length === 10) digits = "7" + digits;
+    return digits;
+  },
+  formatPhone(d) {
+    return "+" + d[0] + " " + d.slice(1, 4) + " " + d.slice(4, 7) + "-" + d.slice(7, 9) + "-" + d.slice(9);
+  },
+  money(n) { return n.toLocaleString("ru-RU") + " ₽"; },
+  qrSvg(text) {
+    const qr = qrcode(0, "M");
+    qr.addData(text);
+    qr.make();
+    return qr.createSvgTag({ cellSize: 5, margin: 2, scalable: true, alt: "QR-код билета " + text });
+  },
+  badge(map, key) { return `<span class="badge ${map[key].cls}">${map[key].text}</span>`; },
+
+  // Текущее состояние аттракциона. Каждый новый день аттракцион
+  // начинает в состоянии «Ожидает осмотра», неисправность сохраняется до устранения
+  statusOf(rideId) {
+    const st = this.rideStates[rideId];
+    if (!st) return "wait";
+    if (st.status === "broken") return "broken";
+    if (st.date !== Schedule.todayKey()) return "wait";
+    return st.status;
+  },
+  async loadStates() { this.rideStates = await this.store.getRideStates(); },
+  async setRideStatus(rideId, status, note) {
+    const now = new Date();
+    await this.store.setRideState(rideId, { status: status, date: Schedule.toKey(now), updatedAt: Schedule.stamp(), note: note || "" });
+    await this.loadStates();
+  },
+  timeNow() { return Schedule.fromMinutes(Schedule.nowMinutes()); },
+
+  // ---------- Окно 1: главное ----------
+  async renderHome() {
+    await this.loadStates();
+    const working = RIDES.filter(r => this.statusOf(r.id) === "open").length;
+    const broken = RIDES.filter(r => this.statusOf(r.id) === "broken");
+    let html = `🟢 Сейчас работают <b>${working} из ${RIDES.length}</b> аттракционов`;
+    broken.forEach(r => html += `<br>🔴 ${r.icon} ${r.name} — временно не работает`);
+    $("homeStatus").innerHTML = html;
+  },
+
+  // ---------- Окно 2: каталог аттракционов ----------
+  renderGroups() {
+    const groups = Object.assign({ all: "Все" }, GROUPS);
+    $("groupList").innerHTML = Object.keys(groups).map(k =>
+      `<button class="chip ${k === this.group ? "active" : ""}" data-group="${k}">${groups[k]}</button>`).join("");
+    document.querySelectorAll("[data-group]").forEach(b => b.addEventListener("click", () => {
+      this.group = b.dataset.group;
+      this.renderGroups();
+      this.renderRides();
+    }));
+  },
+
+  async renderRides() {
+    await this.loadStates();
+    const list = RIDES.filter(r => this.group === "all" || r.group === this.group);
+    $("rideList").innerHTML = list.map(r => {
+      const st = this.statusOf(r.id);
+      const off = st === "broken";
+      return `
+      <div class="card ride ${off ? "off dim" : ""}" data-ride="${r.id}">
+        <div class="icon">${r.icon}</div>
+        <div class="info">
+          <div class="row"><b>${r.name}</b>${this.badge(RIDE_STATUS, st)}</div>
+          <span class="muted">${r.description}</span>
+          <span class="limits">⚠️ ${r.limitsText()} · <span class="nowrap">${r.risk}</span></span>
+          <span class="meta">⏱ ${r.duration} мин · 👥 ${r.capacity} мест · <b>${this.money(r.price)}</b></span>
+          ${off ? `<span class="error">Продажа билетов приостановлена</span>` : ""}
+        </div>
+      </div>`;
+    }).join("");
+    document.querySelectorAll("[data-ride]").forEach(c => c.addEventListener("click", () => {
+      const ride = findRide(c.dataset.ride);
+      if (this.statusOf(ride.id) === "broken") { this.toast("Аттракцион временно не работает"); return; }
+      this.order = { ride: ride, qty: 1 };
+      this.go("session");
+    }));
+  },
+
+  // ---------- Окно 3: день, сеанс и количество ----------
+  renderSession() {
+    const r = this.order.ride;
+    $("chosenRide").innerHTML = `${r.icon} <b>${r.name}</b><br>⏱ ${r.duration} мин · ${this.money(r.price)} за билет · ${r.limitsText()}`;
+    const days = this.schedule.getDays();
+    const today = Schedule.todayKey();
+    $("dayList").innerHTML = days.map(d => {
+      const k = Schedule.toKey(d);
+      return `<button class="chip day ${k === today ? "today" : ""}" data-date="${k}">
+        <small>${k === today ? "сегодня" : WEEK[d.getDay()]}</small><b>${d.getDate()}</b><small>${MONTHS[d.getMonth()]}</small></button>`;
+    }).join("");
+    document.querySelectorAll("#dayList .day").forEach(b => b.addEventListener("click", () => this.pickDay(b.dataset.date)));
+    this.order.qty = 1;
+    this.updateQty();
+    this.pickDay(today);
+  },
+
+  async pickDay(date) {
+    document.querySelectorAll("#dayList .day").forEach(b => b.classList.toggle("active", b.dataset.date === date));
+    this.order.date = date;
+    this.order.time = null;
+    this.order.free = null;
+    $("btnToForm").disabled = true;
+    $("sessionList").innerHTML = '<p class="muted">Загрузка…</p>';
+    const sessions = await this.schedule.getSessionsWithSeats(this.order.ride, date);
+    if (sessions.length === 0) {
+      $("sessionList").innerHTML = '<p class="muted">На этот день сеансов больше нет — выберите другой день</p>';
+      this.updateQty();
+      return;
+    }
+    $("sessionList").innerHTML = sessions.map(s =>
+      `<button class="chip session" data-time="${s.time}" data-free="${s.free}" ${s.free === 0 ? "disabled" : ""}>
+        ${s.time} <small>(${s.free})</small></button>`).join("");
+    document.querySelectorAll(".session").forEach(b => b.addEventListener("click", () => {
+      document.querySelectorAll(".session").forEach(x => x.classList.remove("active"));
+      b.classList.add("active");
+      this.order.time = b.dataset.time;
+      this.order.free = Number(b.dataset.free);
+      if (this.order.qty > this.order.free) this.order.qty = this.order.free;
+      this.updateQty();
+      $("btnToForm").disabled = false;
+    }));
+    this.updateQty();
+  },
+
+  changeQty(delta) {
+    const max = Math.min(PARK.maxTickets, this.order.free || PARK.maxTickets);
+    this.order.qty = Math.min(max, Math.max(1, this.order.qty + delta));
+    if (delta > 0 && this.order.qty === max) this.toast(this.order.free && this.order.free <= PARK.maxTickets
+      ? "На этот сеанс осталось мест: " + this.order.free : "За один раз можно купить до " + PARK.maxTickets + " билетов");
+    this.updateQty();
+  },
+  updateQty() {
+    $("qtyValue").textContent = this.order.qty;
+    $("qtyTotal").textContent = "Итого: " + this.money(this.order.qty * this.order.ride.price);
+  },
+
+  // ---------- Окно 4: оформление ----------
+  orderText() {
+    const o = this.order;
+    return `${o.ride.icon} <b>${o.ride.name}</b><br>📅 ${this.dateText(o.date)}, сеанс ${o.time}<br>🎟️ ${o.qty} × ${this.money(o.ride.price)} = <b>${this.money(o.qty * o.ride.price)}</b>`;
+  },
+  showForm() {
+    $("summary").innerHTML = this.orderText();
+    $("fLimitsText").textContent = this.order.ride.limitsText();
+    $("formError").textContent = "";
+    this.go("form");
+  },
+
+  async buy() {
+    const name = $("fName").value.trim();
+    const phone = this.cleanPhone($("fPhone").value);
+    const err = t => { $("formError").textContent = t; };
+    if (!name) return err("Укажите ваше имя");
+    if (phone.length !== 11 || phone[0] !== "7") return err("Проверьте номер телефона");
+    if (!$("fLimits").checked) return err("Подтвердите, что пассажиры соответствуют ограничениям");
+    if (!$("fAgree").checked) return err("Нужно согласие на обработку персональных данных");
+
+    const btn = $("btnPay");
+    btn.disabled = true;
+    try {
+      const o = this.order;
+      // Повторная проверка: аттракцион работает и места ещё есть
+      await this.loadStates();
+      if (this.statusOf(o.ride.id) === "broken") return err("Аттракцион только что выведен из работы. Выберите другой.");
+      const free = await this.schedule.getFreeSeats(o.ride, o.date, o.time);
+      if (free < o.qty) return err(free > 0 ? "Осталось только " + free + " мест. Вернитесь и измените количество." : "На этот сеанс мест не осталось. Выберите другой.");
+
+      let code = Ticket.makeCode();
+      while (await this.store.findTicketByCode(code)) code = Ticket.makeCode();
+      const ticket = new Ticket({
+        code: code, rideId: o.ride.id, rideName: o.ride.name, date: o.date, time: o.time,
+        qty: o.qty, price: o.ride.price, total: o.qty * o.ride.price, ownerName: name, phone: phone
+      });
+      await this.store.addTicket(ticket);
+      LS.setItem("virazh_phone", phone);
+      $("myPhone").value = this.formatPhone(phone);
+      $("doneTicket").innerHTML = this.ticketHtml(ticket);
+      $("ticketForm").reset();
+      this.go("done", true);
+    } catch (e) {
+      err("Ошибка связи. Попробуйте ещё раз.");
+      console.log(e);
+    } finally {
+      btn.disabled = false;
+    }
+  },
+
+  ticketHtml(t) {
+    const ride = findRide(t.rideId);
+    return `
+      <h2>${ride.icon} ${t.rideName}</h2>
+      <div class="qr">${this.qrSvg(t.code)}</div>
+      <div class="code">${t.code}</div>
+      <div class="lines">
+        📅 ${this.dateText(t.date)}, сеанс <b>${t.time}</b><br>
+        🎟️ ${t.qty} ${t.qty === 1 ? "место" : (t.qty < 5 ? "места" : "мест")} · ${this.money(t.total)}<br>
+        👤 ${esc(t.ownerName)} · ${this.formatPhone(t.phone)}<br>
+        Статус: ${this.badge(TICKET_STATUS, t.status)}
+      </div>`;
+  },
+
+  // ---------- Окно 6: мои билеты ----------
+  async findMy() {
+    const phone = this.cleanPhone($("myPhone").value);
+    if (phone.length !== 11) { this.toast("Введите номер телефона полностью"); return; }
+    $("myList").innerHTML = '<p class="muted">Загрузка…</p>';
+    const list = await this.store.getTicketsByPhone(phone);
+    list.sort((a, b) => (b.date + b.time).localeCompare(a.date + a.time));
+    if (list.length === 0) { $("myList").innerHTML = '<p class="muted">Билетов не найдено</p>'; return; }
+    const today = Schedule.todayKey();
+    const now = Schedule.nowMinutes();
+    $("myList").innerHTML = list.map(t => {
+      const future = t.date > today || (t.date === today && Schedule.toMinutes(t.time) > now);
+      return `
+      <div class="card ${t.status !== "active" ? "dim" : ""}">
+        <div class="row"><b>${findRide(t.rideId).icon} ${t.rideName}</b>${this.badge(TICKET_STATUS, t.status)}</div>
+        <div class="muted">📅 ${this.dateText(t.date)}, ${t.time} · ${t.qty} шт. · ${this.money(t.total)} · код ${t.code}</div>
+        ${t.status === "active" ? `<button class="btn small" data-qr="${t.id}">Показать QR-код</button>` : ""}
+        ${t.status === "active" && future ? `<button class="btn small ghost" data-refund="${t.id}">Вернуть билет</button>` : ""}
+      </div>`;
+    }).join("");
+    document.querySelectorAll("[data-qr]").forEach(b => b.addEventListener("click", () => {
+      const t = list.find(x => x.id === b.dataset.qr);
+      this.openModal(`<div class="ticket">${this.ticketHtml(t)}</div>`);
+    }));
+    document.querySelectorAll("[data-refund]").forEach(b => b.addEventListener("click", () =>
+      this.ask("Вернуть билет? Деньги вернутся на карту, место освободится для других посетителей.", "Вернуть билет", async () => {
+        await this.store.updateTicket(b.dataset.refund, { status: "cancelled" });
+        this.toast("Билет возвращён");
+        this.findMy();
+      })));
+  },
+
+  // ---------- Окно 7: вход для персонала ----------
+  staff() {
+    const id = SS.getItem("virazh_staff");
+    return id ? EMPLOYEES.find(e => e.id === id) : null;
+  },
+  login() {
+    const emp = EMPLOYEES.find(e => e.id === $("loginEmployee").value);
+    if (emp && $("pin").value === emp.pin) {
+      SS.setItem("virazh_staff", emp.id);
+      $("pin").value = ""; $("pinError").textContent = "";
+      this.go(emp.role === "manager" ? "manager" : "operator", true);
+    } else {
+      $("pinError").textContent = "Неверный PIN-код";
+    }
+  },
+  logout() {
+    SS.removeItem("virazh_staff");
+    this.go("home", true);
+  },
+
+  // ---------- Окно 8: пульт оператора ----------
+  async renderOperator() {
+    const emp = this.staff();
+    if (!emp || emp.role !== "operator") { this.go("login", true); return; }
+    const ride = findRide(emp.rideId);
+    const today = Schedule.todayKey();
+    await this.loadStates();
+    const st = this.statusOf(ride.id);
+    const ins = (await this.store.getInspectionsByDate(today)).filter(i => i.rideId === ride.id).sort((a, b) => b.time.localeCompare(a.time))[0];
+
+    let buttons = "";
+    if (st === "wait") buttons = `<button class="btn small" id="opInspect">Пройти ежедневный осмотр</button>`;
+    if (st === "open") buttons = `<button class="btn small warn" data-st="pause">Перерыв</button><button class="btn small bad" id="opFault">Неисправность</button>`;
+    if (st === "pause") buttons = `<button class="btn small ok" data-st="open">Возобновить работу</button><button class="btn small bad" id="opFault">Неисправность</button>`;
+    const brokenNote = st === "broken" ? `<p class="muted">Аттракцион выведен из работы. После ремонта начальник службы эксплуатации отметит неисправность как устранённую, затем нужно пройти осмотр.</p>` : "";
+
+    $("opRide").innerHTML = `
+      <div class="row"><b>${ride.icon} ${ride.name}</b>${this.badge(RIDE_STATUS, st)}</div>
+      <div class="muted">Оператор: ${emp.name}</div>
+      <div class="muted">${ins ? (ins.ok ? "✅ Осмотр пройден в " + ins.time : "❌ Осмотр в " + ins.time + ": есть замечания") : "Осмотр сегодня ещё не проводился"}</div>
+      ${brokenNote}${buttons}`;
+    if ($("opInspect")) $("opInspect").addEventListener("click", () => this.go("inspection"));
+    if ($("opFault")) $("opFault").addEventListener("click", () => this.reportFault());
+    document.querySelectorAll("#opRide [data-st]").forEach(b => b.addEventListener("click", async () => {
+      await this.setRideStatus(ride.id, b.dataset.st);
+      this.toast("Статус: " + RIDE_STATUS[b.dataset.st].text);
+      this.renderOperator();
+    }));
+
+    const tickets = (await this.store.getTicketsByDate(today)).filter(t => t.rideId === ride.id);
+    const sold = tickets.filter(t => t.status !== "cancelled").reduce((s, t) => s + t.qty, 0);
+    const passed = tickets.filter(t => t.status === "used").reduce((s, t) => s + t.qty, 0);
+    const left = this.schedule.getSessions(ride).filter(t => Schedule.toMinutes(t) > Schedule.nowMinutes()).length;
+    $("opStats").innerHTML = `
+      <div><b>${passed}</b><small>пропущено</small></div>
+      <div><b>${sold}</b><small>продано мест</small></div>
+      <div><b>${left}</b><small>сеансов осталось</small></div>`;
+
+    const now = Schedule.nowMinutes();
+    const active = tickets.filter(t => t.status === "active")
+      .filter(t => Schedule.toMinutes(t.time) + ride.duration + 30 >= now)
+      .sort((a, b) => a.time.localeCompare(b.time));
+    const shown = active.slice(0, 5);
+    $("opTickets").innerHTML = shown.length === 0 ? '<p class="muted">Активных билетов на сегодня нет</p>' : shown.map(t => `
+      <div class="card">
+        <div class="row"><b>Сеанс ${t.time} · ${t.qty} ${t.qty === 1 ? "место" : "места"}</b><span class="muted">${t.code}</span></div>
+        <div class="muted">👤 ${esc(t.ownerName)}</div>
+        <button class="btn small" data-admit="${t.id}" ${st === "open" ? "" : "disabled"}>Пропустить</button>
+      </div>`).join("") + (active.length > shown.length ? `<p class="muted center">и ещё ${active.length - shown.length} билетов на более поздние сеансы</p>` : "");
+    document.querySelectorAll("[data-admit]").forEach(b => b.addEventListener("click", () =>
+      this.admit(tickets.find(t => t.id === b.dataset.admit))));
+  },
+
+  // Проверка билета по коду (код напечатан под QR-кодом)
+  async checkTicket() {
+    const emp = this.staff();
+    const ride = findRide(emp.rideId);
+    const code = $("ticketCode").value.trim().toUpperCase();
+    if (code.length < 6) { this.toast("Введите код билета из 6 символов"); return; }
+    const t = await this.store.findTicketByCode(code);
+    await this.loadStates();
+    const st = this.statusOf(ride.id);
+    const today = Schedule.todayKey();
+    let level = "ok", title = "✅ Билет действителен", note = "";
+
+    if (!t) { level = "bad"; title = "❌ Билет не найден"; note = "Проверьте код ещё раз"; }
+    else if (t.rideId !== ride.id) { level = "bad"; title = "❌ Билет на другой аттракцион"; note = t.rideName; }
+    else if (t.status === "cancelled") { level = "bad"; title = "❌ Билет возвращён"; }
+    else if (t.status === "used") { level = "bad"; title = "❌ Билет уже использован"; note = t.usedAt ? "Пропуск в " + t.usedAt.slice(11, 16) : ""; }
+    else if (t.date !== today) { level = "bad"; title = "❌ Билет на другой день"; note = this.dateText(t.date) + ", сеанс " + t.time; }
+    else if (st !== "open") { level = "bad"; title = "⛔ Аттракцион не работает"; note = "Пропуск пассажиров возможен только в статусе «Работает»"; }
+    else {
+      const start = Schedule.toMinutes(t.time), now = Schedule.nowMinutes();
+      if (now < start - 30) { level = "warn"; title = "⚠️ Сеанс ещё не начался"; note = "Посадка на сеанс " + t.time + " начнётся в " + Schedule.fromMinutes(start - 30); }
+      else if (now > start + ride.duration + 15) { level = "warn"; title = "⚠️ Сеанс уже прошёл"; note = "Билет был на " + t.time; }
+    }
+
+    $("checkResult").innerHTML = `
+      <div class="card result ${level === "ok" ? "" : level}">
+        <h4>${title}</h4>
+        ${note ? `<div class="muted">${esc(note)}</div>` : ""}
+        ${t && level !== "bad" ? `<div>Сеанс ${t.time} · ${t.qty} пасс. · ${esc(t.ownerName)}</div>
+          <button class="btn small ${level === "ok" ? "ok" : "warn"}" id="btnAdmit">${level === "ok" ? "Пропустить " + t.qty + " пасс." : "Пропустить всё равно"}</button>` : ""}
+      </div>`;
+    if ($("btnAdmit")) $("btnAdmit").addEventListener("click", () => this.admit(t));
+  },
+
+  async admit(t) {
+    const emp = this.staff();
+    await this.store.updateTicket(t.id, { status: "used", usedAt: Schedule.stamp(), usedBy: emp.name });
+    $("checkResult").innerHTML = "";
+    $("ticketCode").value = "";
+    this.toast("Пропущено пассажиров: " + t.qty);
+    this.renderOperator();
+  },
+
+  reportFault() {
+    this.openModal(`
+      <h3>Сообщить о неисправности</h3>
+      <p class="muted">Аттракцион будет остановлен, продажа билетов на него прекратится, начальник службы эксплуатации увидит сообщение.</p>
+      <label>Что случилось<textarea id="faultText" rows="3" maxlength="300"></textarea></label>
+      <p id="faultError" class="error"></p>
+      <button class="btn small bad" id="btnFaultSend">Остановить и сообщить</button>`);
+    $("btnFaultSend").addEventListener("click", async () => {
+      const text = $("faultText").value.trim();
+      if (text.length < 5) { $("faultError").textContent = "Опишите неисправность"; return; }
+      const emp = this.staff();
+      const ride = findRide(emp.rideId);
+      await this.store.addIncident(new Incident({
+        rideId: ride.id, rideName: ride.name, date: Schedule.todayKey(), time: this.timeNow(),
+        description: text, reportedBy: emp.name
+      }));
+      await this.setRideStatus(ride.id, "broken", text);
+      this.closeModal();
+      this.toast("Аттракцион остановлен, сообщение отправлено");
+      this.renderOperator();
+    });
+  },
+
+  // ---------- Окно 9: ежедневный осмотр ----------
+  renderInspection() {
+    const emp = this.staff();
+    if (!emp || emp.role !== "operator") { this.go("login", true); return; }
+    const ride = findRide(emp.rideId);
+    this.insItems = {};
+    $("insRide").innerHTML = `${ride.icon} <b>${ride.name}</b><br>📅 ${this.dateText(Schedule.todayKey())} · проводит: ${emp.name}`;
+    $("insComment").value = "";
+    $("insError").textContent = "";
+    $("insList").innerHTML = CHECKLIST.map((c, i) => `
+      <div class="card check-item">
+        <span>${i + 1}. ${c.text}</span>
+        <div class="yn"><button class="yes" data-key="${c.key}" data-val="1">Норма</button><button class="no" data-key="${c.key}" data-val="0">Нет</button></div>
+      </div>`).join("");
+    document.querySelectorAll("#insList [data-key]").forEach(b => b.addEventListener("click", () => {
+      this.insItems[b.dataset.key] = b.dataset.val === "1";
+      document.querySelectorAll(`#insList [data-key="${b.dataset.key}"]`).forEach(x => x.classList.toggle("active", x === b));
+    }));
+  },
+
+  async saveInspection() {
+    const answered = CHECKLIST.filter(c => c.key in this.insItems).length;
+    if (answered < CHECKLIST.length) { $("insError").textContent = "Отметьте все пункты (" + answered + " из " + CHECKLIST.length + ")"; return; }
+    const failed = CHECKLIST.filter(c => !this.insItems[c.key]);
+    const comment = $("insComment").value.trim();
+    if (failed.length && !comment) { $("insError").textContent = "Опишите замечания в поле ниже"; return; }
+
+    const emp = this.staff();
+    const ride = findRide(emp.rideId);
+    const today = Schedule.todayKey();
+    const time = this.timeNow();
+    await this.store.addInspection(new Inspection({
+      rideId: ride.id, rideName: ride.name, date: today, time: time, employee: emp.name,
+      items: Object.assign({}, this.insItems), ok: failed.length === 0, comment: comment
+    }));
+    if (failed.length === 0) {
+      await this.setRideStatus(ride.id, "open");
+      this.toast("Осмотр пройден, аттракцион открыт");
+    } else {
+      const text = "По итогам осмотра не в норме: " + failed.map(c => c.text.toLowerCase()).join("; ") + ". " + comment;
+      await this.store.addIncident(new Incident({ rideId: ride.id, rideName: ride.name, date: today, time: time, description: text, reportedBy: emp.name }));
+      await this.setRideStatus(ride.id, "broken", comment);
+      this.toast("Аттракцион не допущен к работе");
+    }
+    this.go("operator", true);
+  },
+
+  // ---------- Окно 10: сводка начальника службы эксплуатации ----------
+  async renderManager() {
+    const emp = this.staff();
+    if (!emp || emp.role !== "manager") { this.go("login", true); return; }
+    const t = new Date();
+    const days = [];
+    for (let i = -4; i <= 6; i++) days.push(new Date(t.getFullYear(), t.getMonth(), t.getDate() + i));
+    const today = Schedule.todayKey();
+    if (!this.mgrDate) this.mgrDate = today;
+    $("mgrDays").innerHTML = days.map(d => {
+      const k = Schedule.toKey(d);
+      return `<button class="chip day ${k === this.mgrDate ? "active" : ""} ${k === today ? "today" : ""}" data-date="${k}">
+        <small>${k === today ? "сегодня" : WEEK[d.getDay()]}</small><b>${d.getDate()}</b><small>${MONTHS[d.getMonth()]}</small></button>`;
+    }).join("");
+    document.querySelectorAll("#mgrDays .day").forEach(b => b.addEventListener("click", () => { this.mgrDate = b.dataset.date; this.renderManager(); }));
+    const activeChip = document.querySelector("#mgrDays .active");
+    if (activeChip) activeChip.scrollIntoView({ inline: "center", block: "nearest" });
+    window.scrollTo(0, 0);
+    await this.loadManager();
+  },
+
+  async loadManager() {
+    const date = this.mgrDate;
+    const today = Schedule.todayKey();
+    await this.loadStates();
+    const tickets = await this.store.getTicketsByDate(date);
+    const sold = tickets.filter(t => t.status !== "cancelled");
+    const seats = sold.reduce((s, t) => s + t.qty, 0);
+    const revenue = sold.reduce((s, t) => s + t.total, 0);
+    const passed = tickets.filter(t => t.status === "used").reduce((s, t) => s + t.qty, 0);
+    $("mgrStats").innerHTML = `
+      <div><b>${seats}</b><small>продано мест</small></div>
+      <div><b>${this.money(revenue)}</b><small>выручка</small></div>
+      <div><b>${passed}</b><small>пропущено</small></div>`;
+
+    $("mgrRides").innerHTML = RIDES.map(r => {
+      const rt = sold.filter(t => t.rideId === r.id);
+      const rSeats = rt.reduce((s, t) => s + t.qty, 0);
+      const rRev = rt.reduce((s, t) => s + t.total, 0);
+      const rPassed = rt.filter(t => t.status === "used").reduce((s, t) => s + t.qty, 0);
+      const load = Math.round(100 * rSeats / (this.schedule.getSessions(r).length * r.capacity));
+      return `
+      <div class="card">
+        <div class="row"><b>${r.icon} ${r.name}</b>${date === today ? this.badge(RIDE_STATUS, this.statusOf(r.id)) : ""}</div>
+        <div class="muted">Продано ${rSeats} · пропущено ${rPassed} · ${this.money(rRev)} · загрузка ${load}%</div>
+        <div class="bar"><i style="width:${Math.min(100, load)}%"></i></div>
+      </div>`;
+    }).join("");
+
+    const incidents = (await this.store.getIncidents())
+      .sort((a, b) => (a.status === b.status ? (b.date + b.time).localeCompare(a.date + a.time) : (a.status === "open" ? -1 : 1)))
+      .slice(0, 6);
+    $("mgrIncidents").innerHTML = incidents.length === 0 ? '<p class="muted">Неисправностей нет</p>' : incidents.map(i => `
+      <div class="card ${i.status === "resolved" ? "dim" : ""}">
+        <div class="row"><b>${findRide(i.rideId).icon} ${i.rideName}</b>${i.status === "open" ? '<span class="badge st-broken">Открыта</span>' : '<span class="badge st-resolved">Устранена</span>'}</div>
+        <div>${esc(i.description)}</div>
+        <div class="muted">${this.dateText(i.date)}, ${i.time} · сообщил(а): ${esc(i.reportedBy)}${i.resolvedAt ? " · устранена " + this.dateText(i.resolvedAt.slice(0, 10)) : ""}</div>
+        ${i.status === "open" ? `<button class="btn small ok" data-resolve="${i.id}">Неисправность устранена</button>` : ""}
+      </div>`).join("");
+    document.querySelectorAll("[data-resolve]").forEach(b => b.addEventListener("click", async () => {
+      const inc = incidents.find(x => x.id === b.dataset.resolve);
+      await this.store.updateIncident(inc.id, { status: "resolved", resolvedAt: Schedule.stamp(), resolvedBy: this.staff().name });
+      if (this.statusOf(inc.rideId) === "broken") await this.setRideStatus(inc.rideId, "wait");
+      this.toast("Отмечено. Аттракцион ожидает повторного осмотра");
+      this.loadManager();
+    }));
+
+    const journal = (await this.store.getInspectionsByDate(date)).sort((a, b) => a.time.localeCompare(b.time));
+    $("mgrJournal").innerHTML = journal.length === 0 ? '<p class="muted">За этот день осмотров нет</p>' : journal.map(j => `
+      <div class="card">
+        <div class="row"><b>${j.time} · ${findRide(j.rideId).icon} ${j.rideName}</b>${j.ok ? '<span class="badge st-okk">Допущен</span>' : '<span class="badge st-fail">Не допущен</span>'}</div>
+        <div class="muted">Провёл(а): ${esc(j.employee)}${j.comment ? " · " + esc(j.comment) : ""}</div>
+      </div>`).join("");
+  }
+};
+
+document.addEventListener("DOMContentLoaded", () => app.init());
+
+// Регистрация service worker — чтобы приложение можно было установить на телефон
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+}
+
+</script>
+</body>
+</html>

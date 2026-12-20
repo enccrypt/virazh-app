@@ -1,0 +1,10 @@
+rules_version = '2';
+// Учебные правила: разрешают чтение и запись только в коллекции приложения.
+// Для настоящего парка нужно подключить Firebase Authentication и ограничить запись персоналом.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{collection}/{doc} {
+      allow read, write: if collection in ['tickets', 'rides', 'inspections', 'incidents'];
+    }
+  }
+}
